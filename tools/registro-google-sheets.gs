@@ -3,7 +3,7 @@
  * Pegar en: Google Sheets → Extensiones → Apps Script. Instrucciones en tools/REGISTRO.md
  *
  * Crea y llena dos hojas en la planilla:
- *   - "WhatsApp extranjeros"     → clics en WhatsApp y envíos del formulario de visitantes extranjeros
+ *   - "Contactos WhatsApp"       → clics en WhatsApp y envíos del formulario (chilenos y extranjeros)
  *   - "Clics pasarela de pago"   → clics en botones de pago
  */
 
@@ -13,7 +13,7 @@ var ZONA = "America/Santiago";
 
 var HOJAS = {
   whatsapp: {
-    nombre: "WhatsApp extranjeros",
+    nombre: "Contactos WhatsApp",
     columnas: [
       ["Fecha (Chile)", "_fecha"], ["Tipo", "tipo"], ["Nombre", "nombre"], ["Teléfono", "telefono"],
       ["Plan", "plan"], ["Fecha visita", "fecha_visita"], ["Personas", "personas"], ["Comentario", "comentario"],

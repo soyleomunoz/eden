@@ -1,4 +1,4 @@
-# Registro interno: contactos extranjeros y clics de pago
+# Registro interno: contactos por WhatsApp y clics de pago
 
 El sitio está en GitHub Pages (sin servidor), así que el registro se guarda en una **planilla privada de Google Sheets** que solo tú ves, a través de un script de Apps Script.
 
@@ -6,7 +6,7 @@ Qué se registra:
 
 | Hoja | Cuándo | Datos |
 |---|---|---|
-| **WhatsApp extranjeros** | Un visitante extranjero toca un botón de WhatsApp o envía el formulario. Cuenta como extranjero si marcó "Soy extranjero/a", llegó con `?origen=ext` o ve el sitio en inglés/portugués. | Fecha, tipo (Botón/Formulario), nombre, teléfono, plan, fecha de visita, personas, comentario (solo si usó el formulario), idioma, sección, número de destino, de dónde llegó, UTM, dispositivo |
+| **Contactos WhatsApp** | Cualquier visitante (chileno o extranjero) toca un botón de WhatsApp o envía el formulario. La columna **Procedencia** dice si es Chileno, Extranjero o Sin indicar (por ejemplo, alguien en el sitio en inglés que no marcó nada). | Fecha, tipo (Botón/Formulario), procedencia, nombre, teléfono, plan, fecha de visita, personas, comentario (solo si usó el formulario), idioma, sección, número de destino, de dónde llegó, UTM, dispositivo |
 | **Clics pasarela de pago** | Cualquiera hace clic en un botón de pago (`data-pago`), chileno o extranjero. | Fecha, canal, pasarela, producto, precio mostrado, moneda, nombre y teléfono si llenó el formulario, idioma, de dónde llegó, UTM, enlace |
 
 Cada fila trae un **ID visitante** (guardado en el navegador), para cruzar quién escribió por WhatsApp y después hizo clic en pagar.
@@ -26,7 +26,7 @@ Cada fila trae un **ID visitante** (guardado en el navegador), para cruzar quié
    ```js
    var REGISTRO_URL = "https://script.google.com/macros/s/XXXX/exec";
    ```
-7. Sube el cambio. Prueba: abre `https://campingeleden.cl/?lang=en`, toca un botón de WhatsApp y revisa la hoja.
+7. Sube el cambio. Prueba: abre `https://campingeleden.cl`, toca un botón de WhatsApp y revisa la hoja.
 
 Si cambias `CLAVE` en el script, cambia también `REGISTRO_CLAVE` en `index.html`. Si editas el script después, usa **Implementar → Administrar implementaciones → Editar → Nueva versión** para que la URL siga siendo la misma.
 
