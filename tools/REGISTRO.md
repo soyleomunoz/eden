@@ -39,3 +39,7 @@ Cuando agregues la pasarela, basta con que el botón tenga `data-pago` (el sitio
 ```
 
 Productos: `tinaja`, `tinaja4`, `fullday`, `fullday_comida`, `noche1`, `noche2`.
+
+## Política de privacidad
+
+La política de privacidad se quitó del sitio (diciembre 2026), porque la Ley 21.719 se postergó al 15 de octubre de 2027. **Si vuelves a publicarla, debe informar este registro** (planilla "Registro Camping El Edén" en Google Drive, con los contactos por WhatsApp y los clics de pago). El último texto, ya con ese aviso (secciones 3 y 7), está en el commit `6cf46db`: `git show 6cf46db:index.html`, buscar `id="politica-de-privacidad"`.
