@@ -44,7 +44,7 @@ body{min-height:100vh;display:grid;place-items:center;background:radial-gradient
 .c h1{color:#fff;margin:10px 0}
 .c p{max-width:40ch;margin:0 auto}
 </style>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 <div class="c">
 <img src="/img/logo-eden-256.png" width="120" height="120" alt="Logo Camping El Edén">

@@ -53,7 +53,7 @@ p,li{margin-bottom:12px}ul{padding-left:22px}
 footer{background:#13281f;color:rgba(255,255,255,.6);font-size:.84rem;padding:22px 0}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}footer a{color:var(--yellow)}
 </style>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 <header><div class="w"><a class="m" href="../"><img src="../img/logo-eden-160.png" width="44" height="44" alt="Logo Camping El Edén">Camping El Edén</a><a class="v" href="../#guias">← Volver a las guías</a></div></header>
 <main>

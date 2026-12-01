@@ -725,7 +725,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   .vapor,.mapa .pulso{display:none}
 }
 </style>
-</head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
 <body>
 
 <!-- Iconos SVG -->
@@ -2344,7 +2344,6 @@ window.TRACKING = {
   });
 })();
 </script>
-<script>gxTarjetas('article.guia');</script>
 <!-- ═══ fin GestixPro · Compartir ═══ -->
 </body>
 </html>
