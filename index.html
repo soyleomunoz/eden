@@ -105,7 +105,7 @@
         {"@type":"Question","name":"¿Las tinajas y el sauna están incluidos?","acceptedAnswer":{"@type":"Answer","text":"No, se pagan aparte y son solo para quienes acampan en el camping: $15.000 por persona, o $10.000 por persona en grupos de 4 o más, con acceso libre entre las 21:00 y la 01:00."}},
         {"@type":"Question","name":"¿Hay piscina para niños pequeños?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hay una piscina para adultos y otra para niños, además de una zona de juegos infantiles."}},
         {"@type":"Question","name":"¿Puedo hacer un asado?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hay quinchos con mesas y zonas de picnic repartidas por las áreas verdes."}},
-        {"@type":"Question","name":"¿Puedo celebrar un evento o paseo de curso?","acceptedAnswer":{"@type":"Answer","text":"Sí, hay un salón de eventos dentro del camping. Se cotiza según la fecha, la cantidad de personas y el tipo de evento."}},
+        {"@type":"Question","name":"¿Puedo celebrar un evento o paseo de curso?","acceptedAnswer":{"@type":"Answer","text":"Sí. Recibimos celebraciones, colegios, empresas e iglesias (también bautismos). Si arriendas el salón de eventos, tienes acceso gratis a la piscina. Se cotiza según la fecha, la cantidad de personas y el tipo de evento."}},
         {"@type":"Question","name":"¿Hay duchas con agua caliente?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hay baños, camarines y duchas con agua caliente, además de estacionamiento dentro del camping."}}
       ]
     }
@@ -277,6 +277,8 @@ body.cambiando main,body.cambiando .nav__menu a,body.cambiando footer{opacity:.2
   .nav__cta{display:inline-flex;min-height:44px;padding:10px 22px;font-size:.88rem}
   .burger,.panel{display:none}
 }
+.nav__menu a{white-space:nowrap}
+@media (min-width:1100px) and (max-width:1279px){.nav__menu{gap:12px;margin-right:4px}.nav__menu a{font-size:.8rem}.marca__t{display:none}}
 @media (max-width:420px){
   .marca__t{display:none}
   .idioma{padding:0 8px}
@@ -454,6 +456,13 @@ body.cambiando main,body.cambiando .nav__menu a,body.cambiando footer{opacity:.2
 .plan:hover .plan__n{-webkit-text-stroke-color:var(--yellow);transform:translateX(4px)}
 .plan:hover .plan__i{color:var(--yellow);transform:rotate(-10deg) scale(1.1)}
 .plan--dest{background:var(--sand-d)}
+.grupos{background:var(--cream)}
+.grupos .plan__n{font-size:3.2rem}
+.plan__tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;border-radius:999px;background:var(--yellow);color:var(--forest);font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.grupos__verde{display:flex;gap:16px;align-items:flex-start;margin-top:22px;padding:24px 26px;border-radius:var(--r);background:var(--white);border:1px solid var(--line)}
+.grupos__verde .punto__i{flex:none}
+.grupos__verde h3{font-size:1.14rem;margin-bottom:4px}
+.grupos__verde p{font-size:.95rem;color:var(--gray)}
 .planes__pie{display:grid;gap:22px;align-items:center;margin-top:34px;padding:28px;border-radius:var(--r);background:var(--forest);color:rgba(255,255,255,.82);position:relative;overflow:hidden}
 .planes__pie::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.25),transparent 70%)}
 .planes__pie h3{color:#fff;font-size:1.35rem;margin-bottom:6px}
@@ -766,6 +775,8 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9.5 9h5.5l3.5 7M9.5 9 8 6H5.5M15 9l-1.8-3h2.6M9.5 9l3 7h-7"/></symbol>
   <symbol id="i-grape" viewBox="0 0 24 24"><circle cx="9" cy="10" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="11" cy="13.5" r="2"/><circle cx="15" cy="13.5" r="2"/><circle cx="13" cy="17" r="2"/><path d="M11 8V4l3 1"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c3.2 2.4 7.8 2.4 11 0v-4.4M21.5 9.5V15"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l8-8"/></symbol>
@@ -787,6 +798,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       <a href="#instalaciones" data-i="nav_inst">Instalaciones</a>
       <a href="#tinajas" data-i="nav_tinajas">Tinajas</a>
       <a href="#modalidades" data-i="nav_mod">Planes</a>
+      <a href="#grupos" data-i="nav_grupos">Eventos</a>
       <a href="#llegar" data-i="nav_llegar">Cómo llegar</a>
       <a href="#guias" data-i="nav_guias">Guías</a>
       <a href="#faq" data-i="nav_faq">Preguntas</a>
@@ -807,9 +819,10 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     <a href="#instalaciones" style="--i:1" data-i="nav_inst">Instalaciones</a>
     <a href="#tinajas" style="--i:2" data-i="nav_tinajas">Tinajas</a>
     <a href="#modalidades" style="--i:3" data-i="nav_mod">Planes</a>
-    <a href="#llegar" style="--i:4" data-i="nav_llegar">Cómo llegar</a>
-    <a href="#guias" style="--i:5" data-i="nav_guias">Guías</a>
-    <a href="#faq" style="--i:6" data-i="nav_faq">Preguntas</a>
+    <a href="#grupos" style="--i:4" data-i="nav_grupos">Eventos</a>
+    <a href="#llegar" style="--i:5" data-i="nav_llegar">Cómo llegar</a>
+    <a href="#guias" style="--i:6" data-i="nav_guias">Guías</a>
+    <a href="#faq" style="--i:7" data-i="nav_faq">Preguntas</a>
   </nav>
   <div class="panel__pie">
     <a href="#contacto" class="btn btn--p" data-i="nav_cta_m">Reservar mi visita</a>
@@ -911,9 +924,9 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       <div class="serv rv" style="--d:.04s"><span class="serv__i"><svg class="ico"><use href="#i-ball"/></svg></span><span><b data-i="s6">Cancha de futbolito</b><small data-i="s6d">Para el partido de la tarde</small></span></div>
       <div class="serv rv" style="--d:.08s"><span class="serv__i"><svg class="ico"><use href="#i-paddle"/></svg></span><span><b data-i="s7">Taca-taca y ping-pong</b><small data-i="s7d">Para jugar en familia</small></span></div>
       <div class="serv rv" style="--d:.12s"><span class="serv__i"><svg class="ico"><use href="#i-swing"/></svg></span><span><b data-i="s8">Juegos infantiles</b><small data-i="s8d">Un espacio solo para los más chicos</small></span></div>
-      <div class="serv rv"><span class="serv__i"><svg class="ico"><use href="#i-hall"/></svg></span><span><b data-i="s9">Salón de eventos</b><small data-i="s9d">Para cumpleaños y celebraciones</small></span></div>
+      <div class="serv rv"><span class="serv__i"><svg class="ico"><use href="#i-hall"/></svg></span><span><b data-i="s9">Salón de eventos</b><small data-i="s9d">Con acceso gratis a la piscina</small></span></div>
       <div class="serv rv" style="--d:.04s"><span class="serv__i"><svg class="ico"><use href="#i-shower"/></svg></span><span><b data-i="s10">Baños y camarines</b><small data-i="s10d">Con duchas de agua caliente</small></span></div>
-      <div class="serv rv" style="--d:.08s"><span class="serv__i"><svg class="ico"><use href="#i-tree"/></svg></span><span><b data-i="s11">Áreas verdes</b><small data-i="s11d">Pasto y mucha sombra</small></span></div>
+      <div class="serv rv" style="--d:.08s"><span class="serv__i"><svg class="ico"><use href="#i-tree"/></svg></span><span><b data-i="s11">Áreas verdes</b><small data-i="s11d">Para actividades y para relajarse</small></span></div>
       <div class="serv rv" style="--d:.12s"><span class="serv__i"><svg class="ico"><use href="#i-parking"/></svg></span><span><b data-i="s12">Estacionamiento</b><small data-i="s12d">Dentro del camping</small></span></div>
       <div class="serv rv"><span class="serv__i"><svg class="ico"><use href="#i-steam"/></svg></span><span><b data-i="s13">Sauna seco</b><small data-i="s13d">Para relajarte al final del día</small></span></div>
       <div class="serv rv" style="--d:.04s"><span class="serv__i"><svg class="ico"><use href="#i-tub"/></svg></span><span><b data-i="s14">Tinajas de agua caliente</b><small data-i="s14d">De noche, para campistas</small></span></div>
@@ -984,6 +997,31 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     <div class="planes__pie rv">
       <div><h3 data-i="mod_pie_t">Te enviamos los precios para tu fecha</h3><p data-i="mod_pie">Los valores cambian según la temporada y la cantidad de personas.<span data-pasarela></span></p></div>
       <div class="acciones"><a class="btn btn--wa" data-wa href="https://wa.me/56945299443" target="_blank" rel="noopener"><svg class="ico ico--f"><use href="#i-wa"/></svg><span data-i="mod_cta">Pedir precios por WhatsApp</span></a><a class="btn btn--p" data-pago href="#" target="_blank" rel="noopener" hidden><span data-i="pagar">Pagar mi reserva</span><svg class="ico ico--mov"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRUPOS Y EVENTOS ================= -->
+<section class="sec grupos" id="grupos" aria-labelledby="gru-t">
+  <div class="wrap">
+    <div class="centro">
+      <span class="kicker rv" data-i="gru_k">Eventos y grupos</span>
+      <h2 class="sec__t rv" id="gru-t" data-i="gru_t">Un lugar para celebrar <em>y reunir a tu grupo</em></h2>
+      <p class="sec__b rv" data-i="gru_b">Recibimos celebraciones, paseos de curso, jornadas de empresa y encuentros de iglesias, con espacio de sobra para todos.</p>
+    </div>
+    <div class="planes">
+      <article class="plan plan--dest rv"><span class="plan__n">01</span><svg class="ico plan__i"><use href="#i-hall"/></svg><h3 data-i="ev1t">Salón de eventos</h3><p data-i="ev1">Arrienda nuestro salón para tu cumpleaños o celebración, y tú y tus invitados tienen acceso gratis a la piscina.</p><span class="plan__tag" data-i="ev1tag">Piscina gratis</span></article>
+      <article class="plan rv" style="--d:.06s"><span class="plan__n">02</span><svg class="ico plan__i"><use href="#i-school"/></svg><h3 data-i="ev2t">Colegios</h3><p data-i="ev2">Paseos de curso y actividades al aire libre, con piscina, áreas verdes y cancha de fútbol.</p></article>
+      <article class="plan rv" style="--d:.12s"><span class="plan__n">03</span><svg class="ico plan__i"><use href="#i-brief"/></svg><h3 data-i="ev3t">Empresas</h3><p data-i="ev3">Jornadas de equipo, paseos y celebraciones de fin de año, con salón de eventos, piscina y espacios para actividades.</p></article>
+      <article class="plan rv" style="--d:.18s"><span class="plan__n">04</span><svg class="ico plan__i"><use href="#i-drop"/></svg><h3 data-i="ev4t">Iglesias</h3><p data-i="ev4">Si buscan un lugar para congregarse y realizar bautismos, tenemos los espacios necesarios para que lo hagan sin inconvenientes.</p></article>
+    </div>
+    <div class="grupos__verde rv">
+      <span class="punto__i"><svg class="ico"><use href="#i-tree"/></svg></span>
+      <div><h3 data-i="gv_t">Áreas verdes para todo el grupo</h3><p data-i="gv">Contamos con áreas verdes con cancha de fútbol, lugares para realizar actividades y también para relajarse.</p></div>
+    </div>
+    <div class="planes__pie rv">
+      <div><h3 data-i="gru_pie_t">Cotiza tu evento o salida grupal</h3><p data-i="gru_pie">Escríbenos con la fecha, la cantidad de personas y el tipo de actividad, y te enviamos una propuesta.</p></div>
+      <div class="acciones"><a class="btn btn--wa" data-wa href="https://wa.me/56945299443" target="_blank" rel="noopener"><svg class="ico ico--f"><use href="#i-wa"/></svg><span data-i="gru_cta">Cotizar por WhatsApp</span></a></div>
     </div>
   </div>
 </section>
@@ -1083,7 +1121,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       <div>
         <div class="faq__i rv"><button class="faq__b" type="button" aria-expanded="false" aria-controls="fr5" id="fb5"><span data-i="q5">¿Hay piscina para niños pequeños?</span><span class="faq__s" aria-hidden="true"></span></button><div class="faq__r" id="fr5" role="region" aria-labelledby="fb5" hidden><p data-i="a5">Sí. Hay una piscina para adultos y otra para niños, además de una zona de juegos infantiles.</p></div></div>
         <div class="faq__i rv" style="margin-top:12px"><button class="faq__b" type="button" aria-expanded="false" aria-controls="fr6" id="fb6"><span data-i="q6">¿Puedo hacer un asado?</span><span class="faq__s" aria-hidden="true"></span></button><div class="faq__r" id="fr6" role="region" aria-labelledby="fb6" hidden><p data-i="a6">¡Claro! Tenemos quinchos con mesas y zonas de picnic repartidas por las áreas verdes.</p></div></div>
-        <div class="faq__i rv" style="margin-top:12px"><button class="faq__b" type="button" aria-expanded="false" aria-controls="fr7" id="fb7"><span data-i="q7">¿Puedo celebrar un evento o paseo de curso?</span><span class="faq__s" aria-hidden="true"></span></button><div class="faq__r" id="fr7" role="region" aria-labelledby="fb7" hidden><p data-i="a7">Sí, tenemos un salón de eventos dentro del camping. Escríbenos con la fecha, la cantidad de personas y el tipo de evento, y te mandamos una propuesta.</p></div></div>
+        <div class="faq__i rv" style="margin-top:12px"><button class="faq__b" type="button" aria-expanded="false" aria-controls="fr7" id="fb7"><span data-i="q7">¿Puedo celebrar un evento o paseo de curso?</span><span class="faq__s" aria-hidden="true"></span></button><div class="faq__r" id="fr7" role="region" aria-labelledby="fb7" hidden><p data-i="a7">Sí. Recibimos celebraciones, colegios, empresas e iglesias (también bautismos). Si arriendas el salón de eventos, tienes acceso gratis a la piscina. Escríbenos con la fecha, la cantidad de personas y el tipo de evento, y te mandamos una propuesta.</p></div></div>
         <div class="faq__i rv" style="margin-top:12px"><button class="faq__b" type="button" aria-expanded="false" aria-controls="fr8" id="fb8"><span data-i="q8">¿Hay duchas con agua caliente?</span><span class="faq__s" aria-hidden="true"></span></button><div class="faq__r" id="fr8" role="region" aria-labelledby="fb8" hidden><p data-i="a8">Sí. Tenemos baños, camarines y duchas con agua caliente. Y puedes dejar el auto en el estacionamiento dentro del camping.</p></div></div>
       </div>
     </div>
@@ -1142,7 +1180,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
             <option data-i="fm_mod3">Camping 2 días / 1 noche</option>
             <option data-i="fm_mod4">Camping 3 días / 2 noches</option>
             <option data-i="fm_mod5">Tinajas y sauna nocturno</option>
-            <option data-i="fm_mod6">Evento o paseo de curso</option>
+            <option data-i="fm_mod6">Evento o grupo (colegio, empresa o iglesia)</option>
           </select>
           <span class="aviso" data-i="fm_mod_e">Elige el plan que te interesa.</span>
         </div>
@@ -1203,6 +1241,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
           <li><a href="#instalaciones" data-i="nav_inst">Instalaciones</a></li>
           <li><a href="#tinajas" data-i="pie_tin">Tinajas y sauna</a></li>
           <li><a href="#modalidades" data-i="nav_mod">Planes</a></li>
+          <li><a href="#grupos" data-i="nav_grupos">Eventos</a></li>
           <li><a href="#guias" data-i="gui_k">Diario del Edén</a></li>
         </ul>
       </div>
@@ -1332,7 +1371,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       meta_title:"Camping El Edén · Isla de Maipo, Chile | Riverside camping 1 hour from Santiago",
       meta_desc:"A riverside campground in Chile's Maipo Valley, one hour from Santiago: pools, barbecue areas, outdoor hot tubs and a sauna under the stars. Open 24/7. Book on WhatsApp in English.",
       skip:"Skip to content", nav_home:"Camping El Edén, go to top", nav_label:"Main navigation", lang_label:"Language",
-      nav_lugar:"The place", nav_inst:"Facilities", nav_tinajas:"Hot tubs", nav_mod:"Options", nav_llegar:"Getting here", nav_guias:"Guides", nav_faq:"FAQ", nav_cta:"Book now", nav_cta_m:"Plan my visit",
+      nav_lugar:"The place", nav_inst:"Facilities", nav_tinajas:"Hot tubs", nav_mod:"Options", nav_grupos:"Events", nav_llegar:"Getting here", nav_guias:"Guides", nav_faq:"FAQ", nav_cta:"Book now", nav_cta_m:"Plan my visit",
       menu_open:"Open menu", menu_close:"Close menu",
       panel_horario:"Open every day, 24 hours · Isla de Maipo",
       hero_alt:"Hot tubs and a campfire at sunset by the river, surrounded by forest",
@@ -1354,7 +1393,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       p5t:"Open around the clock", p5:"We're open every day of the year, 24 hours. Come for the day, stay a night or make it a full weekend.",
       p6t:"Events hall", p6:"A space on site for celebrations, group trips, company gatherings and birthdays.",
       inst_k:"Facilities", inst_t:"Everything you need, <em>in one place</em>", inst_b:"16 facilities so you can arrive, settle in and enjoy yourself without leaving the campground.", inst_cta:"Check availability",
-      s1:"Camping area", s1d:"Wide green areas for tents", s2:"Adult pool", s2d:"Cool off all day long", s3:"Kids' pool", s3d:"Shallow, made for kids", s4:"Grills and tables", s4d:"Barbecue spots ready to use", s5:"Picnic areas", s5d:"Shade and tables throughout", s6:"Football pitch", s6d:"For the afternoon match", s7:"Table football & ping-pong", s7d:"Game tables available", s8:"Playground", s8d:"An area just for little ones", s9:"Events hall", s9d:"Celebrations and group outings", s10:"Bathrooms & changing rooms", s10d:"Hot showers", s11:"Green areas", s11d:"Grass and natural shade", s12:"Parking", s12d:"Inside the campground", s13:"Dry sauna", s13d:"Unwind after the day", s14:"Hot tubs", s14d:"At night, for campers", s15:"Massages", s15d:"Available on site", s16:"Horseback rides", s16d:"Additional fee",
+      s1:"Camping area", s1d:"Wide green areas for tents", s2:"Adult pool", s2d:"Cool off all day long", s3:"Kids' pool", s3d:"Shallow, made for kids", s4:"Grills and tables", s4d:"Barbecue spots ready to use", s5:"Picnic areas", s5d:"Shade and tables throughout", s6:"Football pitch", s6d:"For the afternoon match", s7:"Table football & ping-pong", s7d:"Game tables available", s8:"Playground", s8d:"An area just for little ones", s9:"Events hall", s9d:"With free pool access", s10:"Bathrooms & changing rooms", s10d:"Hot showers", s11:"Green areas", s11d:"For activities and for relaxing", s12:"Parking", s12d:"Inside the campground", s13:"Dry sauna", s13d:"Unwind after the day", s14:"Hot tubs", s14d:"At night, for campers", s15:"Massages", s15d:"Available on site", s16:"Horseback rides", s16d:"Additional fee",
       exp_k:"A day at El Edén", exp_t:"From morning in the tent to a night <em>under the stars</em>", exp_b:"This is what a day here looks like: water, barbecue, games and rest, all in one place.",
       e1_alt:"View from an open tent towards the forest", e2_alt:"Group sharing a barbecue under a shelter", e3_alt:"Football match on the grass at sunset", e4_alt:"Family cooling off on the riverbank", e5_alt:"Campfire and starry sky at the campground",
       e1t:"Wake up in your tent", e1:"Wide green areas and natural shade to pitch your tent and start the day at your own pace.",
@@ -1373,6 +1412,13 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       m3t:"2 days / 1 night", m3:"The classic weekend: pitch your tent, enjoy the afternoon and end the night in the hot tubs.",
       m4t:"3 days / 2 nights", m4:"To truly disconnect, with the whole campground at your disposal.",
       mod_pie_t:"We'll send you current rates for your dates", mod_pie:"Rates vary by season and group size. Message us on WhatsApp in English and we'll confirm prices and payment options.<span data-pasarela></span>", mod_cta:"Ask for rates on WhatsApp",
+      gru_k:"Events and groups", gru_t:"A place to celebrate <em>and bring your group together</em>", gru_b:"We host celebrations, school trips, company outings and church gatherings, with plenty of room for everyone.",
+      ev1t:"Events hall", ev1:"Rent our hall for your birthday or celebration, and you and your guests get free access to the pool.", ev1tag:"Free pool access",
+      ev2t:"Schools", ev2:"Class trips and outdoor activities, with a pool, green areas and a football pitch.",
+      ev3t:"Companies", ev3:"Team days, outings and end-of-year parties, with an events hall, pool and space for activities.",
+      ev4t:"Churches", ev4:"Looking for a place to gather and hold baptisms? We have the space you need to do it without any hassle.",
+      gv_t:"Green areas for the whole group", gv:"Green areas with a football pitch, spaces for activities and places to simply relax.",
+      gru_pie_t:"Get a quote for your event or group visit", gru_pie:"Send us the date, number of people and type of activity, and we'll send you a proposal.", gru_cta:"Get a quote on WhatsApp",
       lle_k:"Getting here", lle_t:"From Santiago to the campground <em>in four steps</em>",
       lle_b:"We're at Calle Crucero 488, La Villita, Isla de Maipo: about 55 km from downtown Santiago, around an hour by car. The easiest way to get here is by rental car. If you need help planning the trip, message us on WhatsApp in English.",
       l1t:"Take Autopista del Sol (Route 78)", l1:"The most direct road out of Santiago towards Talagante and Melipilla.",
@@ -1402,14 +1448,14 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       q4:"Are the hot tubs and sauna included?", a4:"They're a separate service, available to campers staying overnight. The price is about <span data-precio=\"15000\"></span> per person (CLP $15,000), with free access from 21:00 to 01:00. For groups of 4 or more, it's about <span data-precio=\"10000\"></span> per person (CLP $10,000).",
       q5:"Is there a pool for young children?", a5:"Yes. We have separate adult and kids' pools, plus a playground in its own area inside the grounds.",
       q6:"Can I have a barbecue?", a6:"Of course. The campground has grills and tables, plus picnic areas spread across the green spaces.",
-      q7:"Can I book the venue for events or group trips?", a7:"Yes, we have an events hall on site. Send us the date, number of people and type of event, and we'll send you a proposal.",
+      q7:"Can I book the venue for events or group trips?", a7:"Yes. We host celebrations, schools, companies and churches (baptisms too). If you rent the events hall, you get free access to the pool. Send us the date, number of people and type of event, and we'll send you a proposal.",
       q8:"Are there hot showers?", a8:"Yes. The grounds have bathrooms, changing rooms and hot showers, plus parking inside the campground.",
       con_k:"Bookings", con_t:"Tell us <em>when you'd like to come</em>",
       con_b:"Fill in the form and WhatsApp will open with your message ready. Just send it, and our English-speaking contact will confirm availability and rates for your dates.",
       dt1:"Address", dt2:"WhatsApp (English)", dt4:"Hours", dt4v:"Open every day, 24 hours",
       fm_t:"Booking request", fm_b:"Fields marked * are required.", fm_nombre:"Full name *", fm_nombre_ph:"e.g. Emma Johnson", fm_nombre_e:"Please enter your name so we can reply.", fm_origen:"Where are you from? *", fm_origen_cl:"I'm Chilean", fm_origen_ext:"I'm a foreign visitor", fm_origen_e:"Please tell us whether you're Chilean or a foreign visitor.",
       fm_fono:"Phone / WhatsApp *", fm_fono_ph:"+1 555 123 4567", fm_fono_e:"Please enter a valid phone number.", fm_fecha:"Preferred date",
-      fm_mod:"Which plan are you interested in? *", fm_mod0:"Choose an option", fm_mod1:"Full day", fm_mod2:"Full day with meal included", fm_mod3:"Camping 2 days / 1 night", fm_mod4:"Camping 3 days / 2 nights", fm_mod5:"Night-time hot tubs and sauna", fm_mod6:"Event or group trip", fm_mod_e:"Please choose the plan you're interested in.",
+      fm_mod:"Which plan are you interested in? *", fm_mod0:"Choose an option", fm_mod1:"Full day", fm_mod2:"Full day with meal included", fm_mod3:"Camping 2 days / 1 night", fm_mod4:"Camping 3 days / 2 nights", fm_mod5:"Night-time hot tubs and sauna", fm_mod6:"Event or group (school, company or church)", fm_mod_e:"Please choose the plan you're interested in.",
       fm_pers:"Guests", fm_pers_ph:"e.g. 4", fm_msg:"Tell us more", fm_msg_ph:"Travelling with kids? Need a barbecue spot or the events hall?",
       fm_btn:"Send via WhatsApp", fm_pp:"By sending this form you agree to the processing of your data under our", pp_link:"Privacy policy",
       fm_legal:"We don't store your data on any server: the form simply opens WhatsApp with your message so you can send it yourself.",
@@ -1430,7 +1476,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       meta_title:"Camping El Edén · Isla de Maipo, Chile | Camping à beira-rio a 1 hora de Santiago",
       meta_desc:"Camping à beira do rio no Vale do Maipo, a uma hora de Santiago do Chile: piscinas, churrasqueiras, ofurôs ao ar livre e sauna sob as estrelas. Aberto 24 horas. Atendimento em português pelo WhatsApp.",
       skip:"Ir para o conteúdo", nav_home:"Camping El Edén, ir ao início", nav_label:"Navegação principal", lang_label:"Idioma",
-      nav_lugar:"O lugar", nav_inst:"Estrutura", nav_tinajas:"Ofurôs", nav_mod:"Modalidades", nav_llegar:"Como chegar", nav_guias:"Guias", nav_faq:"Dúvidas", nav_cta:"Reservar", nav_cta_m:"Reservar minha visita",
+      nav_lugar:"O lugar", nav_inst:"Estrutura", nav_tinajas:"Ofurôs", nav_mod:"Modalidades", nav_grupos:"Eventos", nav_llegar:"Como chegar", nav_guias:"Guias", nav_faq:"Dúvidas", nav_cta:"Reservar", nav_cta_m:"Reservar minha visita",
       menu_open:"Abrir menu", menu_close:"Fechar menu",
       panel_horario:"Aberto todos os dias, 24 horas · Isla de Maipo",
       hero_alt:"Ofurôs de água quente e fogueira ao pôr do sol junto ao rio, cercados de floresta",
@@ -1452,7 +1498,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       p5t:"Aberto 24 horas", p5:"Abrimos todos os dias do ano, 24 horas. Venha passar o dia, fique uma noite ou aproveite o fim de semana inteiro.",
       p6t:"Salão de eventos", p6:"Espaço no camping para comemorações, passeios em grupo, encontros de empresa e aniversários.",
       inst_k:"Estrutura", inst_t:"Tudo o que você precisa, <em>em um só lugar</em>", inst_b:"16 serviços para você chegar, se instalar e aproveitar sem precisar sair do camping.", inst_cta:"Consultar disponibilidade",
-      s1:"Área de camping", s1d:"Áreas verdes amplas para barracas", s2:"Piscina adulta", s2d:"Para se refrescar o dia todo", s3:"Piscina infantil", s3d:"Rasa, pensada para crianças", s4:"Churrasqueiras e mesas", s4d:"Prontas para o churrasco", s5:"Áreas de piquenique", s5d:"Sombra e mesas espalhadas", s6:"Campo de futebol", s6d:"Para a pelada da tarde", s7:"Pebolim e pingue-pongue", s7d:"Mesas de jogos disponíveis", s8:"Parquinho", s8d:"Área exclusiva para os pequenos", s9:"Salão de eventos", s9d:"Comemorações e passeios em grupo", s10:"Banheiros e vestiários", s10d:"Chuveiros com água quente", s11:"Áreas verdes", s11d:"Grama e sombra natural", s12:"Estacionamento", s12d:"Dentro do camping", s13:"Sauna seca", s13d:"Relaxe depois do dia", s14:"Ofurôs de água quente", s14d:"À noite, para campistas", s15:"Massagens", s15d:"Serviço disponível no local", s16:"Passeios a cavalo", s16d:"Com valor adicional",
+      s1:"Área de camping", s1d:"Áreas verdes amplas para barracas", s2:"Piscina adulta", s2d:"Para se refrescar o dia todo", s3:"Piscina infantil", s3d:"Rasa, pensada para crianças", s4:"Churrasqueiras e mesas", s4d:"Prontas para o churrasco", s5:"Áreas de piquenique", s5d:"Sombra e mesas espalhadas", s6:"Campo de futebol", s6d:"Para a pelada da tarde", s7:"Pebolim e pingue-pongue", s7d:"Mesas de jogos disponíveis", s8:"Parquinho", s8d:"Área exclusiva para os pequenos", s9:"Salão de eventos", s9d:"Com acesso grátis à piscina", s10:"Banheiros e vestiários", s10d:"Chuveiros com água quente", s11:"Áreas verdes", s11d:"Para atividades e para relaxar", s12:"Estacionamento", s12d:"Dentro do camping", s13:"Sauna seca", s13d:"Relaxe depois do dia", s14:"Ofurôs de água quente", s14d:"À noite, para campistas", s15:"Massagens", s15d:"Serviço disponível no local", s16:"Passeios a cavalo", s16d:"Com valor adicional",
       exp_k:"Um dia no El Edén", exp_t:"Da manhã na barraca à noite <em>sob as estrelas</em>", exp_b:"Assim é um dia no camping: água, churrasco, brincadeiras e descanso, tudo no mesmo lugar.",
       e1_alt:"Vista de uma barraca aberta para a floresta", e2_alt:"Grupo compartilhando um churrasco", e3_alt:"Partida de futebol na grama ao entardecer", e4_alt:"Família se refrescando na margem do rio", e5_alt:"Fogueira e céu estrelado no camping",
       e1t:"Acordar na barraca", e1:"Áreas verdes amplas e sombra natural para montar sua barraca e começar o dia sem pressa.",
@@ -1471,6 +1517,13 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       m3t:"2 dias / 1 noite", m3:"O fim de semana clássico: monte a barraca, aproveite a tarde e termine a noite nos ofurôs.",
       m4t:"3 dias / 2 noites", m4:"Para desconectar de verdade, com todo o camping à sua disposição.",
       mod_pie_t:"Enviamos os valores atualizados para a sua data", mod_pie:"Os valores mudam conforme a temporada e o número de pessoas. Fale com a gente no WhatsApp em português e confirmamos preços e formas de pagamento.<span data-pasarela></span>", mod_cta:"Pedir valores no WhatsApp",
+      gru_k:"Eventos e grupos", gru_t:"Um lugar para comemorar <em>e reunir o seu grupo</em>", gru_b:"Recebemos comemorações, passeios escolares, eventos de empresa e encontros de igrejas, com espaço de sobra para todos.",
+      ev1t:"Salão de eventos", ev1:"Alugue o nosso salão para o seu aniversário ou comemoração, e você e seus convidados têm acesso grátis à piscina.", ev1tag:"Piscina grátis",
+      ev2t:"Escolas", ev2:"Passeios de turma e atividades ao ar livre, com piscina, áreas verdes e campo de futebol.",
+      ev3t:"Empresas", ev3:"Dias de integração, passeios e festas de fim de ano, com salão de eventos, piscina e espaço para atividades.",
+      ev4t:"Igrejas", ev4:"Procuram um lugar para se reunir e realizar batismos? Temos os espaços necessários para que façam isso sem problemas.",
+      gv_t:"Áreas verdes para todo o grupo", gv:"Áreas verdes com campo de futebol, espaços para atividades e lugares para relaxar.",
+      gru_pie_t:"Peça um orçamento para o seu evento ou grupo", gru_pie:"Envie a data, o número de pessoas e o tipo de atividade, e mandamos uma proposta.", gru_cta:"Pedir orçamento no WhatsApp",
       lle_k:"Como chegar", lle_t:"De Santiago ao camping <em>em quatro passos</em>",
       lle_b:"Estamos na Calle Crucero 488, setor La Villita, Isla de Maipo: a cerca de 55 km do centro de Santiago, mais ou menos uma hora de carro. O jeito mais fácil de chegar é de carro alugado. Se precisar de ajuda para planejar a viagem, fale com a gente pelo WhatsApp em português.",
       l1t:"Pegue a Autopista del Sol (Rota 78)", l1:"O caminho mais direto para sair de Santiago em direção a Talagante e Melipilla.",
@@ -1500,14 +1553,14 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       q4:"Os ofurôs e a sauna estão incluídos?", a4:"São um serviço à parte, disponível para campistas hospedados. O valor é de aproximadamente <span data-precio=\"15000\"></span> por pessoa (CLP $15.000), com acesso livre das 21h à 1h. A partir de 4 pessoas, fica cerca de <span data-precio=\"10000\"></span> por pessoa (CLP $10.000).",
       q5:"Tem piscina para crianças pequenas?", a5:"Sim. Temos piscina adulta e piscina infantil separadas, além de um parquinho em área própria dentro do terreno.",
       q6:"Posso fazer churrasco?", a6:"Claro. O camping tem churrasqueiras e mesas, além de áreas de piquenique espalhadas pelas áreas verdes.",
-      q7:"Dá para fazer eventos ou passeios em grupo?", a7:"Sim, temos um salão de eventos dentro do terreno. Envie a data, o número de pessoas e o tipo de evento, e mandamos uma proposta.",
+      q7:"Dá para fazer eventos ou passeios em grupo?", a7:"Sim. Recebemos comemorações, escolas, empresas e igrejas (também batismos). Quem aluga o salão de eventos tem acesso grátis à piscina. Envie a data, o número de pessoas e o tipo de evento, e mandamos uma proposta.",
       q8:"Tem chuveiro com água quente?", a8:"Sim. O terreno tem banheiros, vestiários e chuveiros com água quente, além de estacionamento dentro do camping.",
       con_k:"Reservas", con_t:"Conte <em>quando você quer vir</em>",
       con_b:"Preencha o formulário e o WhatsApp vai abrir com sua mensagem pronta. É só enviar: nosso contato que fala português confirma disponibilidade e valores para a sua data.",
       dt1:"Endereço", dt2:"WhatsApp (português)", dt4:"Horário", dt4v:"Aberto todos os dias, 24 horas",
       fm_t:"Pedido de reserva", fm_b:"Os campos com * são obrigatórios.", fm_nombre:"Nome completo *", fm_nombre_ph:"Ex.: Ana Souza", fm_nombre_e:"Escreva seu nome para podermos responder.", fm_origen:"De onde você é? *", fm_origen_cl:"Sou chileno(a)", fm_origen_ext:"Sou estrangeiro(a)", fm_origen_e:"Informe se você é chileno(a) ou estrangeiro(a).",
       fm_fono:"Telefone / WhatsApp *", fm_fono_ph:"+55 11 91234 5678", fm_fono_e:"Confira seu número de telefone.", fm_fecha:"Data prevista",
-      fm_mod:"Qual plano interessa a você? *", fm_mod0:"Escolha uma opção", fm_mod1:"Day use", fm_mod2:"Day use com refeição incluída", fm_mod3:"Camping 2 dias / 1 noite", fm_mod4:"Camping 3 dias / 2 noites", fm_mod5:"Ofurôs e sauna noturna", fm_mod6:"Evento ou passeio em grupo", fm_mod_e:"Escolha o plano que interessa a você.",
+      fm_mod:"Qual plano interessa a você? *", fm_mod0:"Escolha uma opção", fm_mod1:"Day use", fm_mod2:"Day use com refeição incluída", fm_mod3:"Camping 2 dias / 1 noite", fm_mod4:"Camping 3 dias / 2 noites", fm_mod5:"Ofurôs e sauna noturna", fm_mod6:"Evento ou grupo (escola, empresa ou igreja)", fm_mod_e:"Escolha o plano que interessa a você.",
       fm_pers:"Pessoas", fm_pers_ph:"Ex.: 4", fm_msg:"Conte mais", fm_msg_ph:"Vêm com crianças? Precisam de churrasqueira ou do salão?",
       fm_btn:"Enviar pelo WhatsApp", fm_pp:"Ao enviar este formulário, você aceita o tratamento dos seus dados conforme nossa", pp_link:"Política de privacidade",
       fm_legal:"Seus dados não ficam guardados em nenhum servidor: o formulário só abre o WhatsApp com sua mensagem para você mesmo enviar.",
