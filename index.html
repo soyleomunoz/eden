@@ -8,9 +8,28 @@
 <meta name="keywords" content="camping Isla de Maipo, camping El Edén, camping cerca de Santiago, piscinas Isla de Maipo, tinajas Isla de Maipo, quinchos, full day familiar, camping near Santiago Chile">
 <link rel="canonical" href="https://campingeleden.cl/">
 <link rel="alternate" hreflang="es" href="https://campingeleden.cl/">
-<link rel="alternate" hreflang="en" href="https://campingeleden.cl/?lang=en">
-<link rel="alternate" hreflang="pt" href="https://campingeleden.cl/?lang=pt">
+<link rel="alternate" hreflang="en" href="https://campingeleden.cl/en/">
+<link rel="alternate" hreflang="pt" href="https://campingeleden.cl/pt/">
 <link rel="alternate" hreflang="x-default" href="https://campingeleden.cl/">
+<script>
+/* Cada idioma tiene su propia dirección: / (español), /en/ (inglés), /pt/ (portugués).
+   /en/ y /pt/ se generan desde este archivo con tools/generar_idiomas.py (ver ese archivo).
+   Enlaces antiguos con ?lang=en o ?lang=pt, y quien ya eligió otro idioma, pasan a su página. */
+var IDIOMA_PAGINA = "es";
+(function(){
+  try{
+    var q = new URLSearchParams(location.search), p = q.get("lang"), g = null;
+    try{ g = localStorage.getItem("eden-idioma"); }catch(e){}
+    var ok = { es:1, en:1, pt:1 };
+    var destino = ok[p] ? p : (IDIOMA_PAGINA === "es" && (g === "en" || g === "pt") ? g : null);
+    if(destino && destino !== IDIOMA_PAGINA){
+      q.delete("lang");
+      var s = q.toString();
+      location.replace((destino === "es" ? "/" : "/" + destino + "/") + (s ? "?" + s : "") + location.hash);
+    }
+  }catch(e){}
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:locale:alternate" content="en_US">
@@ -32,25 +51,25 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <!-- Verificación de dominio en Meta: reemplaza CODIGO y quita los signos de comentario.
 <meta name="facebook-domain-verification" content="CODIGO"> -->
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-600-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin-400-normal.woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="/img/hero.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/playfair-display-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin-400-normal.woff2" crossorigin>
 <style id="local-fonts">
 /* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-latin-700-italic.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/dm-sans-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;font-display:swap;src:url(/assets/fonts/playfair-display-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/dm-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="application/ld+json">
 {
@@ -790,7 +809,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 <header class="nav" id="nav">
   <div class="nav__in">
     <a href="#inicio" class="marca" data-ia="aria-label:nav_home" aria-label="Camping El Edén, ir al inicio">
-      <img src="img/logo-eden-160.png" width="52" height="52" alt="Logo Camping El Edén">
+      <img src="/img/logo-eden-160.png" width="52" height="52" alt="Logo Camping El Edén">
       <span class="marca__t"><span class="marca__n">Camping El Edén</span><span class="marca__s">Isla de Maipo</span></span>
     </a>
     <nav class="nav__menu" id="menu" data-ia="aria-label:nav_label" aria-label="Navegación principal">
@@ -805,9 +824,9 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     </nav>
     <div class="idiomas" role="group" data-ia="aria-label:lang_label" aria-label="Idioma">
       <span class="idiomas__pastilla" aria-hidden="true"></span>
-      <button class="idioma" type="button" data-lang="es" aria-pressed="true" lang="es" aria-label="Español"><img src="img/flag-cl.svg" alt="" width="18" height="12">ES</button>
-      <button class="idioma" type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English"><img src="img/flag-us.svg" alt="" width="18" height="12">EN</button>
-      <button class="idioma" type="button" data-lang="pt" aria-pressed="false" lang="pt" aria-label="Português"><img src="img/flag-br.svg" alt="" width="18" height="12">PT</button>
+      <button class="idioma" type="button" data-lang="es" aria-pressed="true" lang="es" aria-label="Español"><img src="/img/flag-cl.svg" alt="" width="18" height="12">ES</button>
+      <button class="idioma" type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English"><img src="/img/flag-us.svg" alt="" width="18" height="12">EN</button>
+      <button class="idioma" type="button" data-lang="pt" aria-pressed="false" lang="pt" aria-label="Português"><img src="/img/flag-br.svg" alt="" width="18" height="12">PT</button>
     </div>
     <a href="#contacto" class="btn btn--p nav__cta" data-i="nav_cta">Reservar</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" data-ia="aria-label:menu_open" aria-label="Abrir menú"><span></span></button>
@@ -834,12 +853,12 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero" aria-labelledby="hero-t">
-  <div class="hero__img"><img src="img/hero.webp" width="1600" height="609" alt="Tinajas de agua caliente y fogata al atardecer junto al río, rodeadas de bosque" data-ia="alt:hero_alt" fetchpriority="high"></div>
+  <div class="hero__img"><img src="/img/hero.webp" width="1600" height="609" alt="Tinajas de agua caliente y fogata al atardecer junto al río, rodeadas de bosque" data-ia="alt:hero_alt" fetchpriority="high"></div>
   <div class="hero__grano" aria-hidden="true"></div>
   <div class="hero__in">
     <div class="sello" aria-hidden="true">
       <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><text><textPath href="#circ" data-i="sello">Isla de Maipo · Abierto 24/7 · Río Maipo ·</textPath></text></svg>
-      <img src="img/logo-eden-160.png" width="86" height="86" alt="">
+      <img src="/img/logo-eden-160.png" width="86" height="86" alt="">
     </div>
     <span class="hero__chip hero__fade"><svg class="ico"><use href="#i-pin"/></svg><span data-i="hero_chip">Isla de Maipo · Región Metropolitana</span></span>
     <h1 id="hero-t" data-i="hero_h1"><span class="ln"><span>Piscinas, río</span></span><span class="ln"><span>y naturaleza a</span></span><span class="ln"><span><em>una hora</em> de Santiago</span></span></h1>
@@ -886,8 +905,8 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 <section class="sec lugar" id="lugar" aria-labelledby="lugar-t">
   <div class="wrap lugar__g">
     <div class="collage rv rv--izq">
-      <div class="collage__a"><img src="img/piscina.webp" width="1200" height="670" loading="lazy" alt="Piscina rodeada de áreas verdes y carpas en el camping" data-ia="alt:lugar_alt1"></div>
-      <div class="collage__b"><img src="img/rio.webp" width="760" height="1362" loading="lazy" alt="Familia jugando en la orilla del río" data-ia="alt:lugar_alt2"></div>
+      <div class="collage__a"><img src="/img/piscina.webp" width="1200" height="670" loading="lazy" alt="Piscina rodeada de áreas verdes y carpas en el camping" data-ia="alt:lugar_alt1"></div>
+      <div class="collage__b"><img src="/img/rio.webp" width="760" height="1362" loading="lazy" alt="Familia jugando en la orilla del río" data-ia="alt:lugar_alt2"></div>
       <div class="collage__sello"><b>24/7</b><span data-i="lugar_sello">abierto todo el año</span></div>
     </div>
     <div>
@@ -943,11 +962,11 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     <h2 class="sec__t rv" id="exp-t" data-i="exp_t">De la mañana en la carpa a la noche <em>bajo las estrellas</em></h2>
     <p class="sec__b rv" data-i="exp_b">Así se vive un día en el camping: agua, asado, juegos y descanso, todo en el mismo lugar.</p>
     <div class="exp__fila" id="expFila">
-      <article class="tarj on rv" tabindex="0"><img src="img/camping.webp" width="760" height="1350" loading="lazy" alt="Vista desde una carpa abierta hacia el bosque" data-ia="alt:e1_alt"><div class="tarj__c"><span class="tarj__n">01</span><h3 data-i="e1t">Despierta en tu carpa</h3><p data-i="e1">Arma tu carpa sobre el pasto, a la sombra de los árboles, y empieza el día sin apuro.</p></div></article>
-      <article class="tarj rv" tabindex="0" style="--d:.06s"><img src="img/asado.webp" width="760" height="1350" loading="lazy" alt="Grupo compartiendo un asado en un quincho" data-ia="alt:e2_alt"><div class="tarj__c"><span class="tarj__n">02</span><h3 data-i="e2t">Asado al mediodía</h3><p data-i="e2">Los quinchos y las mesas te esperan listos. Tú solo pones la carne y las ganas.</p></div></article>
-      <article class="tarj rv" tabindex="0" style="--d:.12s"><img src="img/futbolito.webp" width="760" height="1350" loading="lazy" alt="Partido de fútbol en el pasto al atardecer" data-ia="alt:e3_alt"><div class="tarj__c"><span class="tarj__n">03</span><h3 data-i="e3t">Juegos en la tarde</h3><p data-i="e3">Futbolito, taca-taca, ping-pong y juegos infantiles para cuando baja el sol.</p></div></article>
-      <article class="tarj rv" tabindex="0" style="--d:.18s"><img src="img/rio.webp" width="760" height="1362" loading="lazy" alt="Familia refrescándose en la orilla del río" data-ia="alt:e4_alt"><div class="tarj__c"><span class="tarj__n">04</span><h3 data-i="e4t">A la orilla del Maipo</h3><p data-i="e4">El río está a pasos: sal a caminar, a pescar o disfruta la tarde a la sombra junto al agua.</p></div></article>
-      <article class="tarj rv" tabindex="0" style="--d:.24s"><img src="img/noche.webp" width="760" height="1362" loading="lazy" alt="Fogata y cielo estrellado en el camping" data-ia="alt:e5_alt"><div class="tarj__c"><span class="tarj__n">05</span><h3 data-i="e5t">Noche de estrellas</h3><p data-i="e5">Lejos de las luces de la ciudad, el cielo se llena de estrellas. Y desde las 21:00, las tinajas te esperan.</p></div></article>
+      <article class="tarj on rv" tabindex="0"><img src="/img/camping.webp" width="760" height="1350" loading="lazy" alt="Vista desde una carpa abierta hacia el bosque" data-ia="alt:e1_alt"><div class="tarj__c"><span class="tarj__n">01</span><h3 data-i="e1t">Despierta en tu carpa</h3><p data-i="e1">Arma tu carpa sobre el pasto, a la sombra de los árboles, y empieza el día sin apuro.</p></div></article>
+      <article class="tarj rv" tabindex="0" style="--d:.06s"><img src="/img/asado.webp" width="760" height="1350" loading="lazy" alt="Grupo compartiendo un asado en un quincho" data-ia="alt:e2_alt"><div class="tarj__c"><span class="tarj__n">02</span><h3 data-i="e2t">Asado al mediodía</h3><p data-i="e2">Los quinchos y las mesas te esperan listos. Tú solo pones la carne y las ganas.</p></div></article>
+      <article class="tarj rv" tabindex="0" style="--d:.12s"><img src="/img/futbolito.webp" width="760" height="1350" loading="lazy" alt="Partido de fútbol en el pasto al atardecer" data-ia="alt:e3_alt"><div class="tarj__c"><span class="tarj__n">03</span><h3 data-i="e3t">Juegos en la tarde</h3><p data-i="e3">Futbolito, taca-taca, ping-pong y juegos infantiles para cuando baja el sol.</p></div></article>
+      <article class="tarj rv" tabindex="0" style="--d:.18s"><img src="/img/rio.webp" width="760" height="1362" loading="lazy" alt="Familia refrescándose en la orilla del río" data-ia="alt:e4_alt"><div class="tarj__c"><span class="tarj__n">04</span><h3 data-i="e4t">A la orilla del Maipo</h3><p data-i="e4">El río está a pasos: sal a caminar, a pescar o disfruta la tarde a la sombra junto al agua.</p></div></article>
+      <article class="tarj rv" tabindex="0" style="--d:.24s"><img src="/img/noche.webp" width="760" height="1362" loading="lazy" alt="Fogata y cielo estrellado en el camping" data-ia="alt:e5_alt"><div class="tarj__c"><span class="tarj__n">05</span><h3 data-i="e5t">Noche de estrellas</h3><p data-i="e5">Lejos de las luces de la ciudad, el cielo se llena de estrellas. Y desde las 21:00, las tinajas te esperan.</p></div></article>
     </div>
     <p class="exp__ayuda"><svg class="ico"><use href="#i-swipe"/></svg><span data-i="exp_ayuda">Desliza para ver más</span></p>
   </div>
@@ -955,7 +974,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 
 <!-- ================= TINAJAS ================= -->
 <section class="sec tinajas" id="tinajas" aria-labelledby="tin-t">
-  <div class="tinajas__bg" id="tinajasBg" aria-hidden="true"><img src="img/hero.webp" width="1600" height="609" loading="lazy" alt=""></div>
+  <div class="tinajas__bg" id="tinajasBg" aria-hidden="true"><img src="/img/hero.webp" width="1600" height="609" loading="lazy" alt=""></div>
   <span class="vapor" style="left:8%" aria-hidden="true"></span><span class="vapor" aria-hidden="true"></span><span class="vapor" aria-hidden="true"></span>
   <div class="wrap tinajas__g">
     <div>
@@ -1080,7 +1099,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     <h2 class="sec__t rv" id="ent-t" data-i="ent_t">Isla de Maipo: <em>mucho más por descubrir</em></h2>
     <p class="sec__b rv" data-i="ent_b">Estamos en pleno Valle del Maipo, una de las zonas de vino más conocidas de Chile. Si te quedas más de un día, vale la pena recorrer los alrededores.</p>
     <div class="bento">
-      <article class="caja caja--img caja--a rv rv--zoom"><img src="img/vinas.webp" width="1200" height="670" loading="lazy" alt="Viñedos del Valle del Maipo con la cordillera al fondo" data-ia="alt:ent_alt1"><span class="etq" data-i="ent_etq1">Valle del Maipo</span><h3 data-i="en1t">La ruta de las viñas</h3><p data-i="en1">Isla de Maipo es tierra de viñedos. Recorrer las viñas del valle es un gran panorama para los adultos.</p></article>
+      <article class="caja caja--img caja--a rv rv--zoom"><img src="/img/vinas.webp" width="1200" height="670" loading="lazy" alt="Viñedos del Valle del Maipo con la cordillera al fondo" data-ia="alt:ent_alt1"><span class="etq" data-i="ent_etq1">Valle del Maipo</span><h3 data-i="en1t">La ruta de las viñas</h3><p data-i="en1">Isla de Maipo es tierra de viñedos. Recorrer las viñas del valle es un gran panorama para los adultos.</p></article>
       <article class="caja caja--rio caja--b rv" style="--d:.06s"><span class="caja__ic"><svg class="ico"><use href="#i-drop"/></svg></span><h3 data-i="en2t">La ribera del río Maipo</h3><p data-i="en2">Estamos justo a la orilla del río: ideal para caminar, pescar o pasar la tarde a la sombra junto al agua.</p></article>
       <article class="caja caja--arena caja--c rv" style="--d:.12s"><span class="caja__ic"><svg class="ico"><use href="#i-bike"/></svg></span><h3 data-i="en3t">Caminos para pedalear y caminar</h3><p data-i="en3">Los caminos rurales de la comuna son planos y con poco tráfico: perfectos para pedalear temprano o caminar al atardecer.</p></article>
       <article class="caja caja--bosque caja--d rv"><svg class="caja__deco" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-horse"/></svg><span class="caja__ic"><svg class="ico"><use href="#i-horse"/></svg></span><span class="etq etq--osc" data-i="ent_etq2">Dentro del camping</span><h3 data-i="en4t">Paseos a caballo</h3><p data-i="en4">Disponibles dentro del camping, con costo adicional. Una linda forma de recorrer el campo, y a los niños les encanta.</p></article>
@@ -1097,9 +1116,9 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       <p class="sec__b rv" data-i="gui_b">Respondemos lo que más nos preguntan: cómo llegar, qué hacer en la zona y qué llevar si vas a acampar en familia.</p>
     </div>
     <div class="guias__g">
-      <article class="guia rv"><div class="guia__img"><img src="img/ruta.webp" width="1200" height="655" loading="lazy" alt="" ><span class="guia__cat" data-i="g1c">Cómo llegar</span></div><div class="guia__c"><p class="guia__meta" data-i="g1m">Guía práctica · 5 min de lectura</p><h3 data-i="g1t">De Santiago a Isla de Maipo: la ruta completa, paso a paso</h3><p data-i="g1">Qué autopista tomar, dónde salir, cuánto te vas a demorar y a qué hora partir para no pillar taco el domingo.</p><a class="leer" href="blog/de-santiago-a-isla-de-maipo.html" data-nota="n1"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="guia rv" style="--d:.08s"><div class="guia__img"><img src="img/vinas.webp" width="1200" height="670" loading="lazy" alt=""><span class="guia__cat" data-i="g2c">Panoramas</span></div><div class="guia__c"><p class="guia__meta" data-i="g2m">Panoramas de la zona · 6 min de lectura</p><h3 data-i="g2t">Qué hacer en Isla de Maipo: viñas, río y caminos de campo</h3><p data-i="g2">La ruta del vino, la ribera del Maipo y caminos para andar en bicicleta: todo lo que puedes hacer cerca del camping.</p><a class="leer" href="blog/que-hacer-en-isla-de-maipo.html" data-nota="n2"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="guia rv" style="--d:.16s"><div class="guia__img"><img src="img/piscina.webp" width="1200" height="670" loading="lazy" alt=""><span class="guia__cat" data-i="g3c">Consejos</span></div><div class="guia__c"><p class="guia__meta" data-i="g3m">Guía para campistas · 7 min de lectura</p><h3 data-i="g3t">Acampar en familia por primera vez: la lista que sí sirve</h3><p data-i="g3">Qué llevar, cómo organizar el día con niños y cómo disfrutar las tinajas sin desordenar la rutina de los más chicos.</p><a class="leer" href="blog/acampar-en-familia-primera-vez.html" data-nota="n3"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="guia rv"><div class="guia__img"><img src="/img/ruta.webp" width="1200" height="655" loading="lazy" alt="" ><span class="guia__cat" data-i="g1c">Cómo llegar</span></div><div class="guia__c"><p class="guia__meta" data-i="g1m">Guía práctica · 5 min de lectura</p><h3 data-i="g1t">De Santiago a Isla de Maipo: la ruta completa, paso a paso</h3><p data-i="g1">Qué autopista tomar, dónde salir, cuánto te vas a demorar y a qué hora partir para no pillar taco el domingo.</p><a class="leer" href="/blog/de-santiago-a-isla-de-maipo.html" data-nota="n1"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="guia rv" style="--d:.08s"><div class="guia__img"><img src="/img/vinas.webp" width="1200" height="670" loading="lazy" alt=""><span class="guia__cat" data-i="g2c">Panoramas</span></div><div class="guia__c"><p class="guia__meta" data-i="g2m">Panoramas de la zona · 6 min de lectura</p><h3 data-i="g2t">Qué hacer en Isla de Maipo: viñas, río y caminos de campo</h3><p data-i="g2">La ruta del vino, la ribera del Maipo y caminos para andar en bicicleta: todo lo que puedes hacer cerca del camping.</p><a class="leer" href="/blog/que-hacer-en-isla-de-maipo.html" data-nota="n2"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="guia rv" style="--d:.16s"><div class="guia__img"><img src="/img/piscina.webp" width="1200" height="670" loading="lazy" alt=""><span class="guia__cat" data-i="g3c">Consejos</span></div><div class="guia__c"><p class="guia__meta" data-i="g3m">Guía para campistas · 7 min de lectura</p><h3 data-i="g3t">Acampar en familia por primera vez: la lista que sí sirve</h3><p data-i="g3">Qué llevar, cómo organizar el día con niños y cómo disfrutar las tinajas sin desordenar la rutina de los más chicos.</p><a class="leer" href="/blog/acampar-en-familia-primera-vez.html" data-nota="n3"><span data-i="leer">Leer la guía</span><svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
     </div>
   </div>
 </section>
@@ -1226,7 +1245,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   <div class="wrap">
     <div class="pie__g">
       <div>
-        <div class="pie__marca"><img src="img/logo-eden-160.png" width="70" height="70" alt="Logo Camping El Edén" loading="lazy"><span><b>Camping El Edén</b><em>Isla de Maipo · Chile</em></span></div>
+        <div class="pie__marca"><img src="/img/logo-eden-160.png" width="70" height="70" alt="Logo Camping El Edén" loading="lazy"><span><b>Camping El Edén</b><em>Isla de Maipo · Chile</em></span></div>
         <p class="pie__d" data-i="pie_d">Camping familiar a orillas del río Maipo, en Isla de Maipo. Naturaleza, piscinas y descanso a una hora de Santiago.</p>
         <div class="redes">
           <a href="https://www.facebook.com/eledencampingislamaipo" target="_blank" rel="noopener" aria-label="Facebook de Camping El Edén"><svg class="ico ico--f"><use href="#i-fb"/></svg></a>
@@ -1284,7 +1303,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   <h2 id="origenT">Antes de abrir WhatsApp</h2>
   <p id="origenD">Cuéntanos si vives en Chile o nos visitas desde el extranjero, así te atiende la persona indicada.</p>
   <div class="origen__btns">
-    <button type="button" class="origen__op" data-origen="cl"><img src="img/flag-cl.svg" alt="" width="28" height="19"><span>Soy chileno/a</span></button>
+    <button type="button" class="origen__op" data-origen="cl"><img src="/img/flag-cl.svg" alt="" width="28" height="19"><span>Soy chileno/a</span></button>
     <button type="button" class="origen__op" data-origen="ext"><span class="origen__mundo" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span><span>Soy extranjero/a<small lang="en">I'm a foreign visitor · Sou estrangeiro(a)</small></span></button>
   </div>
   <p class="origen__nota">Solo te lo preguntaremos esta vez.</p>
@@ -1295,7 +1314,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   <button type="button" class="gx-share-btn" data-gx-compartir data-url="auto" style="position:absolute;top:14px;right:68px;z-index:2;width:44px;height:44px" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
   <button class="nota__x" id="notaX" type="button" data-ia="aria-label:cerrar_guia" aria-label="Cerrar guía"><svg class="ico"><use href="#i-close"/></svg></button>
   <div class="nota__scroll" id="notaScroll">
-    <div class="nota__img"><img id="notaImg" src="img/ruta.webp" alt="" width="1200" height="655"></div>
+    <div class="nota__img"><img id="notaImg" src="/img/ruta.webp" alt="" width="1200" height="655"></div>
     <article class="nota__c" id="notaC"></article>
   </div>
 </dialog>
@@ -1697,37 +1716,31 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   }
 
   function cambiarIdioma(lang){
-    if(lang === idioma) return;
+    if(lang === idioma || !I18N[lang]) return;
     guardar("eden-idioma", lang);
-    try{
-      var url = new URL(location.href);
-      if(lang === "es") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }catch(e){}
-    if(reducir()){ aplicarIdioma(lang); return; }
+    // Cada idioma vive en su propia dirección: se pasa a esa página.
+    var q = new URLSearchParams(location.search);
+    q.delete("lang");
+    var s = q.toString();
+    var destino = (lang === "es" ? "/" : "/" + lang + "/") + (s ? "?" + s : "") + location.hash;
+    if(reducir()){ location.href = destino; return; }
     document.body.classList.add("cambiando");
-    setTimeout(function(){
-      aplicarIdioma(lang);
-      requestAnimationFrame(function(){ document.body.classList.remove("cambiando"); });
-    }, 220);
+    setTimeout(function(){ location.href = destino; }, 220);
   }
+  // Al volver con el botón Atrás, la página no debe quedar atenuada.
+  window.addEventListener("pageshow", function(){ document.body.classList.remove("cambiando"); });
 
   $$(".idioma").forEach(function(b){
     b.addEventListener("click", function(){ cambiarIdioma(b.getAttribute("data-lang")); });
   });
 
-  // Idioma inicial: parámetro ?lang= → elección guardada → español
+  // Idioma inicial: el de esta página (/, /en/ o /pt/)
   try{
     var pOrigen = new URLSearchParams(location.search).get("origen");
     if(pOrigen === "ext" || pOrigen === "cl"){ origen = pOrigen; guardar("eden-origen", pOrigen); }
     else if(leer("eden-origen") === "ext" || leer("eden-origen") === "cl") origen = leer("eden-origen");
   }catch(e){}
-  var inicial = IDIOMA_POR_DEFECTO;
-  try{
-    var param = new URLSearchParams(location.search).get("lang");
-    if(param && I18N[param]) inicial = param;
-    else if(I18N[leer("eden-idioma")]) inicial = leer("eden-idioma");
-  }catch(e){}
+  var inicial = I18N[window.IDIOMA_PAGINA] ? window.IDIOMA_PAGINA : IDIOMA_POR_DEFECTO;
 
   /* ================= NAVBAR ================= */
   var nav = $("#nav"), burger = $("#burger"), panel = $("#panel");
@@ -1863,7 +1876,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     var pp = $("#politica-de-privacidad");
     if(pp && pp.open) pp.close();
     focoPrevio = origen || null;
-    notaImg.src = "img/" + NOTAS.img[id];
+    notaImg.src = "/img/" + NOTAS.img[id];
     notaC.innerHTML = '<h2 id="notaTitulo"></h2><p class="meta"></p>' +
       n.html.replace(/\{\{TEL\}\}/g, telefonoContacto()).replace(/\{\{P(\d+)\}\}/g, function(_, c){ return precio(c); }) +
       '<div class="acciones"><a href="#contacto" class="btn btn--p" data-cerrar></a></div>';

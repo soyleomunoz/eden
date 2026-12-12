@@ -27,8 +27,8 @@ Zona de camping, piscina de adultos, piscina infantil, asaderas y mesas, zonas d
 
 ## Páginas
 - [Inicio](https://campingeleden.cl/)
-- [Inicio en inglés](https://campingeleden.cl/?lang=en)
-- [Inicio en portugués](https://campingeleden.cl/?lang=pt)
+- [Inicio en inglés](https://campingeleden.cl/en/)
+- [Inicio en portugués](https://campingeleden.cl/pt/)
 - [De Santiago a Isla de Maipo: la ruta completa](https://campingeleden.cl/blog/de-santiago-a-isla-de-maipo.html)
 - [Qué hacer en Isla de Maipo](https://campingeleden.cl/blog/que-hacer-en-isla-de-maipo.html)
 - [Acampar en familia por primera vez](https://campingeleden.cl/blog/acampar-en-familia-primera-vez.html)

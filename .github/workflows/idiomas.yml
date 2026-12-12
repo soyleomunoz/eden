@@ -1,0 +1,39 @@
+# Mantiene al día las versiones en inglés (/en/) y portugués (/pt/).
+# index.html es la única fuente: cuando cambia y alguien olvidó correr
+# tools/generar_idiomas.py, esta acción las regenera y las sube sola.
+name: Generar idiomas
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "tools/generar_idiomas.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: idiomas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar /en/ y /pt/
+        run: python3 tools/generar_idiomas.py
+      - name: Subir cambios si los hay
+        run: |
+          if git diff --quiet -- en pt; then
+            echo "Las versiones en inglés y portugués ya estaban al día."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en pt
+          git commit -m "Actualiza las versiones en inglés y portugués desde index.html"
+          git push
