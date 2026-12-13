@@ -754,7 +754,8 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   .vapor,.mapa .pulso{display:none}
 }
 </style>
-<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style><style id="gx-anuncio-css">/* Publicidad de GestixPro al final de cada entrada del blog (igual que en KenpoChile.cl) */@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(/assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(/assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}aside.gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}aside.gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}aside.gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}aside.gx-ad .gx-logo b{font-weight:800;color:#00c2e0}aside.gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}aside.gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}aside.gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}aside.gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}aside.gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}aside.gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){aside.gx-ad,aside.gx-ad::after{animation:none}}@media (max-width:420px){aside.gx-ad .gx-logo{font-size:1.05rem}aside.gx-ad{padding:10px 12px}}</style>
+</head>
 <body>
 
 <!-- Iconos SVG -->
@@ -1870,6 +1871,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 
   /* ================= GUÍAS (modal) ================= */
   var dlg = $("#notaDlg"), notaC = $("#notaC"), notaImg = $("#notaImg"), focoPrevio = null;
+  var GX_ANUNCIO = "<aside class=\"gx-ad\" aria-label=\"Publicidad de GestixPro\"><span class=\"gx-pub\">Publicidad</span><span class=\"gx-logo\"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class=\"gx-btns\"><a class=\"gx-btn gx-btn-web\" href=\"https://gestixpro.cl\" target=\"_blank\" rel=\"noopener sponsored\">Visitar web</a><a class=\"gx-btn\" href=\"https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20campingeleden.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web.\" target=\"_blank\" rel=\"noopener sponsored\">Escribir por WhatsApp</a></span></aside>";
   function abrirNota(id, origen){
     var lista = NOTAS && (NOTAS[idioma] || NOTAS.es);
     var n = lista && lista[id];
@@ -1880,7 +1882,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     notaImg.src = "/img/" + NOTAS.img[id];
     notaC.innerHTML = '<h2 id="notaTitulo"></h2><p class="meta"></p>' +
       n.html.replace(/\{\{TEL\}\}/g, telefonoContacto()).replace(/\{\{P(\d+)\}\}/g, function(_, c){ return precio(c); }) +
-      '<div class="acciones"><a href="#contacto" class="btn btn--p" data-cerrar></a></div>';
+      '<div class="acciones"><a href="#contacto" class="btn btn--p" data-cerrar></a></div>' + GX_ANUNCIO;
     $("#notaTitulo").textContent = n.titulo;
     $(".meta", notaC).textContent = n.meta;
     $("[data-cerrar]", notaC).textContent = T("nota_cta");
@@ -2177,7 +2179,7 @@ window.TRACKING = {
     }
   }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.gx-ad')) return;
     var h = a.getAttribute('href') || '';
     if (isSchedule(a)) track('Schedule', T.googleAdsLeadLabel);
     else if (/^tel:/i.test(h) || /(wa\.me|whatsapp\.com)/i.test(h)) track('Contact', T.googleAdsLeadLabel);
