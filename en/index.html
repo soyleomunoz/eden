@@ -866,6 +866,9 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
 .origen__op small{display:block;font-size:.78rem;font-weight:500;color:var(--gray);margin-top:2px}
 .origen__mundo{width:28px;display:grid;place-items:center;color:var(--green);font-size:1.5rem;flex:none}
 .origen__nota{font-size:.8rem!important}
+.nota-es{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--sand-d);color:var(--forest);font-size:.88rem;line-height:1.5}
+.nota-es[hidden]{display:none}
+.nota-es button{display:inline;margin-left:2px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -1308,6 +1311,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
           <label class="opcion"><input type="radio" name="origen" value="ext"><span class="opcion__p" aria-hidden="true"></span><span data-i="fm_origen_ext">I'm a foreign visitor</span></label>
         </div>
         <span class="aviso" id="c-origen-e" data-i="fm_origen_e">Please tell us whether you're Chilean or a foreign visitor.</span>
+        <div class="nota-es" id="cl-es" hidden><span data-i="cl_es_n">Since you're Chilean, we recommend our Spanish site (prices in Chilean pesos).</span> <button type="button" id="cl-es-b" data-i="cl_es_b">Switch to Spanish</button></div>
       </fieldset>
       <div class="doble">
         <div class="campo">
@@ -1437,6 +1441,20 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
     <button type="button" class="origen__op" data-origen="ext"><span class="origen__mundo" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span><span>Soy extranjero/a<small lang="en">I'm a foreign visitor · Sou estrangeiro(a)</small></span></button>
   </div>
   <p class="origen__nota">Solo te lo preguntaremos esta vez.</p>
+</dialog>
+
+<!-- ================= CONFIRMAR PROCEDENCIA SEGÚN EL TELÉFONO (todos los idiomas) ================= -->
+<dialog class="origen-dlg" id="telDlg" aria-labelledby="telT">
+  <button class="origen__x" type="button" aria-label="Close" data-ia="aria-label:tel_x"><svg class="ico"><use href="#i-close"/></svg></button>
+  <span class="origen__ic" aria-hidden="true"><svg class="ico ico--f"><use href="#i-wa"/></svg></span>
+  <h2 id="telT" data-i="tel_t">Let's confirm</h2>
+  <p id="telPe" data-i="tel_pe" hidden>You said you're a foreign visitor, but your phone number is Chilean (+56). Which is correct?</p>
+  <p id="telPc" data-i="tel_pc" hidden>You said you're Chilean, but your phone number looks like it's from another country. Which is correct?</p>
+  <div class="origen__btns">
+    <button type="button" class="origen__op" data-tel-origen="cl"><img src="/img/flag-cl.svg" alt="" width="28" height="19"><span data-i="fm_origen_cl">I'm Chilean</span></button>
+    <button type="button" class="origen__op" data-tel-origen="ext"><span class="origen__mundo" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span><span data-i="fm_origen_ext">I'm a foreign visitor</span></button>
+  </div>
+  <p class="origen__nota" data-i="tel_n">This way your message reaches the right person.</p>
 </dialog>
 
 <!-- ================= MODAL DE GUÍAS ================= -->
@@ -1616,6 +1634,8 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       form_errN:"{n} fields are missing so we can reply. They're highlighted above.",
       form_ok:"Done! WhatsApp is open with your message. Just press send.",
       form_block:"Your browser blocked the WhatsApp window. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Open the message here</a>.",
+      cl_es_n:"Since you're Chilean, we recommend our Spanish site (prices in Chilean pesos).", cl_es_b:"Switch to Spanish",
+      tel_t:"Let's confirm", tel_pe:"You said you're a foreign visitor, but your phone number is Chilean (+56). Which is correct?", tel_pc:"You said you're Chilean, but your phone number looks like it's from another country. Which is correct?", tel_n:"This way your message reaches the right person.", tel_x:"Close",
       wa_hola:"Hi! My name is {n} and I'd like to visit Camping El Edén.", wa_origen:"Origin: {v}.", wa_mod:"Option: {v}.", wa_fecha:"Preferred date: {v}.", wa_pers:"Number of guests: {v}.", wa_com:"Comments: {v}", wa_tel:"My phone: {v}.", wa_fin:"Could you confirm availability and rates?",
       nota_cta:"Plan my visit", pago_con:"Payments available via {n}.", pagar:"Pay for my booking",
       pp_aviso:"This privacy policy is published in Spanish, which is its governing version under Chilean law. If you have any questions, message us on WhatsApp in English."
@@ -1720,6 +1740,8 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       form_errN:"Faltam {n} dados para podermos responder. Eles estão destacados acima.",
       form_ok:"Pronto! Abrimos o WhatsApp com sua mensagem escrita. Só falta tocar em enviar.",
       form_block:"Seu navegador bloqueou a janela do WhatsApp. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Abra a mensagem aqui</a>.",
+      cl_es_n:"Como você é chileno(a), recomendamos o nosso site em espanhol (preços em pesos chilenos).", cl_es_b:"Mudar para espanhol",
+      tel_t:"Vamos confirmar", tel_pe:"Você indicou que é visitante estrangeiro(a), mas seu telefone é chileno (+56). Qual está correto?", tel_pc:"Você indicou que é chileno(a), mas seu telefone parece ser de outro país. Qual está correto?", tel_n:"Assim sua mensagem chega à pessoa certa.", tel_x:"Fechar",
       wa_hola:"Olá! Meu nome é {n} e quero visitar o Camping El Edén.", wa_origen:"Procedência: {v}.", wa_mod:"Modalidade: {v}.", wa_fecha:"Data prevista: {v}.", wa_pers:"Número de pessoas: {v}.", wa_com:"Comentário: {v}", wa_tel:"Meu telefone: {v}.", wa_fin:"Podem confirmar disponibilidade e valores?",
       nota_cta:"Reservar minha visita", pago_con:"Pagamentos disponíveis via {n}.", pagar:"Pagar minha reserva",
       pp_aviso:"Esta política de privacidade é publicada em espanhol, que é a versão válida segundo a lei chilena. Se tiver dúvidas, fale com a gente pelo WhatsApp em português."
@@ -1741,9 +1763,11 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   var idioma = IDIOMA_POR_DEFECTO;
   function T(k){ var d = I18N[idioma] || {}; return d[k] != null ? d[k] : (I18N.es[k] != null ? I18N.es[k] : ""); }
   var origen = null; // "cl" | "ext" | null
-  function numeroContacto(){ return origen === "ext" ? WHATSAPP_EXTRANJEROS : WHATSAPP[idioma]; }
-  function telefonoContacto(){ return origen === "ext" ? TELEFONO_EXTRANJEROS : TELEFONO_VISIBLE[idioma]; }
-  function mensajeBoton(){ return (origen === "ext" && idioma === "es") ? MENSAJE_WA_EXTRANJERO_ES : MENSAJE_WA[idioma]; }
+  // La procedencia que indicó la persona manda sobre el idioma de la página:
+  // chileno/a → WhatsApp del camping (en español); extranjero/a → WhatsApp de Leonardo.
+  function numeroContacto(){ return origen === "ext" ? WHATSAPP_EXTRANJEROS : (origen === "cl" ? WHATSAPP.es : WHATSAPP[idioma]); }
+  function telefonoContacto(){ return origen === "ext" ? TELEFONO_EXTRANJEROS : (origen === "cl" ? TELEFONO_VISIBLE.es : TELEFONO_VISIBLE[idioma]); }
+  function mensajeBoton(){ return (origen === "ext" && idioma === "es") ? MENSAJE_WA_EXTRANJERO_ES : (origen === "cl" ? MENSAJE_WA.es : MENSAJE_WA[idioma]); }
   function precio(clp){
     var m = MONEDA[idioma] || "CLP";
     if(m === "CLP") return "$" + Number(clp).toLocaleString("es-CL");
@@ -2113,8 +2137,31 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
   }
   $$('input[name="origen"]', form).forEach(function(r){
     if(origen && r.value === origen) r.checked = true;
-    r.addEventListener("change", function(){ marcarOrigen(false); limpiar(); fijarOrigen(r.value); });
+    r.addEventListener("change", function(){ marcarOrigen(false); limpiar(); fijarOrigen(r.value); mostrarNotaEs(); });
   });
+  // Quien marca "chileno/a" en el sitio en inglés o portugués: se le ofrece pasar al sitio en español
+  function mostrarNotaEs(){
+    var n = $("#cl-es");
+    if(n) n.hidden = !(idioma !== "es" && origen === "cl");
+  }
+  mostrarNotaEs();
+  var botonEs = $("#cl-es-b");
+  if(botonEs) botonEs.addEventListener("click", function(){
+    try{ // el formulario no se pierde al cambiar de página
+      sessionStorage.setItem("eden-borrador", JSON.stringify({ n:$("#c-nombre").value, f:$("#c-fono").value, m:$("#c-modalidad").selectedIndex, d:$("#c-fecha").value, p:$("#c-personas").value, t:$("#c-mensaje").value }));
+    }catch(err){}
+    if(!location.hash) history.replaceState(null, "", location.pathname + location.search + "#contacto");
+    cambiarIdioma("es");
+  });
+  try{
+    var borr = sessionStorage.getItem("eden-borrador");
+    if(borr){
+      sessionStorage.removeItem("eden-borrador");
+      var o = JSON.parse(borr);
+      $("#c-nombre").value = o.n || ""; $("#c-fono").value = o.f || ""; $("#c-modalidad").selectedIndex = o.m || 0;
+      $("#c-fecha").value = o.d || ""; $("#c-personas").value = o.p || ""; $("#c-mensaje").value = o.t || "";
+    }
+  }catch(err){}
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var nombre = $("#c-nombre"), fono = $("#c-fono"), mod = $("#c-modalidad"), fecha = $("#c-fecha"), pers = $("#c-personas"), msg = $("#c-mensaje");
@@ -2129,20 +2176,60 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       if(primero) primero.focus();
       return;
     }
+    // Si el teléfono contradice lo marcado (+56 y "extranjero", o número de otro país y "chileno"), se pide confirmar
+    var porTel = origenTel(fono.value);
+    if(porTel && porTel !== origen.value){ abrirTelDlg(origen.value); return; }
+    enviar(origen.value);
+  });
+
+  // Procedencia probable según el teléfono: "cl" (+56 o número chileno), "ext" (otro país) o null (no se sabe)
+  function origenTel(v){
+    var t = v.replace(/[\s().-]/g, "");
+    if(/^(\+|00)56/.test(t) || /^56\d{9}$/.test(t) || /^[29]\d{8}$/.test(t)) return "cl";
+    if(/^(\+|00)/.test(t)) return "ext";
+    return null;
+  }
+  var telDlg = $("#telDlg");
+  function abrirTelDlg(elegido){
+    $("#telPe").hidden = elegido !== "ext";
+    $("#telPc").hidden = elegido !== "cl";
+    raiz.classList.add("bloqueo");
+    if(typeof telDlg.showModal === "function") telDlg.showModal(); else telDlg.setAttribute("open", "");
+  }
+  telDlg.addEventListener("click", function(e){
+    var b = e.target.closest("[data-tel-origen]");
+    if(b){ var v = b.getAttribute("data-tel-origen"); telDlg.close(); enviar(v); return; }
+    if(e.target === telDlg || e.target.closest(".origen__x")) telDlg.close();
+  });
+  telDlg.addEventListener("close", function(){ raiz.classList.remove("bloqueo"); });
+
+  // Arma el mensaje y abre WhatsApp. Chileno/a → WhatsApp del camping, mensaje en español (sea cual sea el idioma de la página);
+  // extranjero/a → WhatsApp de Leonardo.
+  // Texto en español de cada plan del selector (mismo orden), para los mensajes a Verito desde las páginas en inglés/portugués
+  var MODALIDADES_ES = ["", "Full day", "Camping 2 días / 1 noche", "Camping 3 días / 2 noches", "Tinajas y sauna nocturno", "Evento o grupo (colegio, empresa o iglesia)"];
+  function enviar(valO){
+    var nombre = $("#c-nombre"), fono = $("#c-fono"), mod = $("#c-modalidad"), fecha = $("#c-fecha"), pers = $("#c-personas"), msg = $("#c-mensaje");
+    var radio = $('input[name="origen"][value="' + valO + '"]', form);
+    radio.checked = true;
+    if(origen !== valO){ fijarOrigen(valO); mostrarNotaEs(); }
+    var chile = valO === "cl";
+    var TX = chile ? function(k){ return I18N.es[k]; } : T;
     var esc = function(s){ return s.replace(/[\r\n]+/g, " ").trim(); };
-    var txt = fmt(T("wa_hola"), {n:esc(nombre.value)});
-    txt += "\n" + fmt(T("wa_origen"), {v:origen.parentElement.textContent.trim()});
-    txt += "\n" + fmt(T("wa_mod"), {v:mod.options[mod.selectedIndex].text});
-    if(fecha.value){ var p = fecha.value.split("-"); txt += "\n" + fmt(T("wa_fecha"), {v:p[2] + "-" + p[1] + "-" + p[0]}); }
-    if(pers.value) txt += "\n" + fmt(T("wa_pers"), {v:pers.value});
-    if(msg.value.trim()) txt += "\n" + fmt(T("wa_com"), {v:msg.value.trim()});
-    txt += "\n" + fmt(T("wa_tel"), {v:esc(fono.value)});
-    txt += "\n" + T("wa_fin");
-    var url = waUrl(txt, origen.value === "ext" ? WHATSAPP_EXTRANJEROS : null);
+    var etq = radio.parentElement.querySelector("[data-i]");
+    var opt = mod.options[mod.selectedIndex];
+    var txt = fmt(TX("wa_hola"), {n:esc(nombre.value)});
+    txt += "\n" + fmt(TX("wa_origen"), {v:(chile ? "Soy chileno/a" : etq.textContent).trim()});
+    txt += "\n" + fmt(TX("wa_mod"), {v:chile ? MODALIDADES_ES[mod.selectedIndex] : opt.text});
+    if(fecha.value){ var p = fecha.value.split("-"); txt += "\n" + fmt(TX("wa_fecha"), {v:p[2] + "-" + p[1] + "-" + p[0]}); }
+    if(pers.value) txt += "\n" + fmt(TX("wa_pers"), {v:pers.value});
+    if(msg.value.trim()) txt += "\n" + fmt(TX("wa_com"), {v:msg.value.trim()});
+    txt += "\n" + fmt(TX("wa_tel"), {v:esc(fono.value)});
+    txt += "\n" + TX("wa_fin");
+    var url = waUrl(txt, chile ? WHATSAPP.es : WHATSAPP_EXTRANJEROS);
     var ventana = window.open(url, "_blank", "noopener");
     if(ventana) avisar(T("form_ok"), true);
     else avisar(fmt(T("form_block"), {url:url.replace(/"/g, "&quot;")}), false);
-  });
+  }
 
   /* ================= ESTRELLAS DEL CIERRE ================= */
   var est = $("#estrellas");
