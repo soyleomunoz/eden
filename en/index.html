@@ -740,6 +740,26 @@ body.cambiando main,body.cambiando .nav__menu a,body.cambiando footer{opacity:.2
 .campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:13px 16px;border-radius:12px;border:1.5px solid #ddd7ca;background:var(--cream);font-size:1rem;color:var(--ink);transition:border-color .3s,box-shadow .3s,background .3s;-webkit-appearance:none;appearance:none}
 .campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231F4D3A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
 .campo textarea{min-height:110px;resize:vertical}
+.fecha{position:relative}
+.fecha__b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:13px 16px;border-radius:12px;border:1.5px solid #ddd7ca;background:var(--cream);font:inherit;font-size:1rem;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.fecha__b:focus-visible,.fecha__b[aria-expanded="true"]{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(58,125,93,.15)}
+.fecha__ph{color:#8a8576}
+.fecha__b svg{flex:none;color:var(--green)}
+.cal{position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(330px,calc(100vw - 32px));padding:14px;border-radius:16px;background:#fff;border:1px solid #e4dfd2;box-shadow:0 18px 44px rgba(20,40,30,.22)}
+.cal[hidden]{display:none}
+.cal__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal__mes{font-size:1rem;color:var(--ink)}
+.cal__nav{width:40px;height:40px;border-radius:50%;border:1px solid #e4dfd2;background:var(--cream);font-size:1.4rem;line-height:1;color:var(--green);cursor:pointer}
+.cal__nav:disabled{opacity:.3;cursor:not-allowed}
+.cal__sem,.cal__dias{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal__sem span{text-align:center;font-size:.72rem;font-weight:700;color:#8a8576;text-transform:uppercase;padding:4px 0}
+.cal__d{aspect-ratio:1;min-height:38px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer}
+.cal__d:hover:not(:disabled){background:#e8f1eb}
+.cal__d.hoy{box-shadow:inset 0 0 0 1.5px var(--green)}
+.cal__d.sel,.cal__d.sel:hover{background:var(--green);color:#fff;font-weight:700}
+.cal__d:disabled{color:#b9b2a3;background:#f5f2ea;text-decoration:line-through;cursor:not-allowed}
+.cal__d.vacio{visibility:hidden}
+.cal__nd{margin:10px 2px 0;font-size:.78rem;color:#8a8576}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(58,125,93,.15)}
 .campo .aviso{display:none;font-size:.82rem;color:#B3261E;font-weight:500}
 .campo.mal input,.campo.mal select{border-color:#B3261E;background:#fff6f5}
@@ -1320,8 +1340,25 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
           <span class="aviso" data-i="fm_fono_e">Please enter a valid phone number.</span>
         </div>
         <div class="campo">
-          <label for="c-fecha" data-i="fm_fecha">Preferred date</label>
-          <input type="date" id="c-fecha" name="fecha">
+          <label for="c-fecha-v" data-i="fm_fecha">Preferred date</label>
+          <div class="fecha" id="fechaWrap">
+            <input type="hidden" id="c-fecha" name="fecha">
+            <button type="button" class="fecha__b" id="c-fecha-v" aria-haspopup="dialog" aria-expanded="false">
+              <span class="fecha__ph" id="c-fecha-ph" data-i="cal_ph">Choose a date</span>
+              <span class="fecha__v" id="c-fecha-t" hidden></span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            </button>
+            <div class="cal" id="cal" role="dialog" aria-label="Calendario" hidden>
+              <div class="cal__top">
+                <button type="button" class="cal__nav" id="calPrev" aria-label="Mes anterior">&#8249;</button>
+                <strong class="cal__mes" id="calMes"></strong>
+                <button type="button" class="cal__nav" id="calNext" aria-label="Mes siguiente">&#8250;</button>
+              </div>
+              <div class="cal__sem" id="calSem" aria-hidden="true"></div>
+              <div class="cal__dias" id="calDias"></div>
+              <p class="cal__nd" data-i="cal_nd">Crossed-out dates are not available.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div class="doble">
@@ -1530,7 +1567,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       form_errN:"Faltan {n} datos para poder responderte. Están marcados más arriba.",
       form_ok:"Listo, abrimos WhatsApp con tu mensaje escrito. Solo te queda presionar enviar.",
       form_block:"Tu navegador bloqueó la ventana de WhatsApp. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Abre el mensaje desde aquí</a>.",
-      wa_hola:"Hola Camping El Edén, soy {n}.", wa_origen:"Procedencia: {v}.", wa_mod:"Plan de interés: {v}.", wa_fecha:"Fecha estimada: {v}.", wa_pers:"Cantidad de personas: {v}.", wa_com:"Comentario: {v}", wa_tel:"Mi teléfono: {v}.", wa_fin:"¿Me confirman disponibilidad y valores?",
+      cal_ph:"Elige una fecha", cal_nd:"Las fechas tachadas no están disponibles.", cal_t:"Calendario", cal_p:"Mes anterior", cal_n:"Mes siguiente", wa_hola:"Hola Camping El Edén, soy {n}.", wa_origen:"Procedencia: {v}.", wa_mod:"Plan de interés: {v}.", wa_fecha:"Fecha estimada: {v}.", wa_pers:"Cantidad de personas: {v}.", wa_com:"Comentario: {v}", wa_tel:"Mi teléfono: {v}.", wa_fin:"¿Me confirman disponibilidad y valores?",
       nota_cta:"Reservar mi visita", pago_con:"Pagos disponibles con {n}.",
       pp_aviso:""
     },
@@ -1636,7 +1673,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       form_block:"Your browser blocked the WhatsApp window. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Open the message here</a>.",
       cl_es_n:"Since you're Chilean, we recommend our Spanish site (prices in Chilean pesos).", cl_es_b:"Switch to Spanish",
       tel_t:"Let's confirm", tel_pe:"You said you're a foreign visitor, but your phone number is Chilean (+56). Which is correct?", tel_pc:"You said you're Chilean, but your phone number looks like it's from another country. Which is correct?", tel_n:"This way your message reaches the right person.", tel_x:"Close",
-      wa_hola:"Hi! My name is {n} and I'd like to visit Camping El Edén.", wa_origen:"Origin: {v}.", wa_mod:"Option: {v}.", wa_fecha:"Preferred date: {v}.", wa_pers:"Number of guests: {v}.", wa_com:"Comments: {v}", wa_tel:"My phone: {v}.", wa_fin:"Could you confirm availability and rates?",
+      cal_ph:"Choose a date", cal_nd:"Crossed-out dates are not available.", cal_t:"Calendar", cal_p:"Previous month", cal_n:"Next month", wa_hola:"Hi! My name is {n} and I'd like to visit Camping El Edén.", wa_origen:"Origin: {v}.", wa_mod:"Option: {v}.", wa_fecha:"Preferred date: {v}.", wa_pers:"Number of guests: {v}.", wa_com:"Comments: {v}", wa_tel:"My phone: {v}.", wa_fin:"Could you confirm availability and rates?",
       nota_cta:"Plan my visit", pago_con:"Payments available via {n}.", pagar:"Pay for my booking",
       pp_aviso:"This privacy policy is published in Spanish, which is its governing version under Chilean law. If you have any questions, message us on WhatsApp in English."
     },
@@ -1742,7 +1779,7 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       form_block:"Seu navegador bloqueou a janela do WhatsApp. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Abra a mensagem aqui</a>.",
       cl_es_n:"Como você é chileno(a), recomendamos o nosso site em espanhol (preços em pesos chilenos).", cl_es_b:"Mudar para espanhol",
       tel_t:"Vamos confirmar", tel_pe:"Você indicou que é visitante estrangeiro(a), mas seu telefone é chileno (+56). Qual está correto?", tel_pc:"Você indicou que é chileno(a), mas seu telefone parece ser de outro país. Qual está correto?", tel_n:"Assim sua mensagem chega à pessoa certa.", tel_x:"Fechar",
-      wa_hola:"Olá! Meu nome é {n} e quero visitar o Camping El Edén.", wa_origen:"Procedência: {v}.", wa_mod:"Modalidade: {v}.", wa_fecha:"Data prevista: {v}.", wa_pers:"Número de pessoas: {v}.", wa_com:"Comentário: {v}", wa_tel:"Meu telefone: {v}.", wa_fin:"Podem confirmar disponibilidade e valores?",
+      cal_ph:"Escolha uma data", cal_nd:"As datas riscadas não estão disponíveis.", cal_t:"Calendário", cal_p:"Mês anterior", cal_n:"Mês seguinte", wa_hola:"Olá! Meu nome é {n} e quero visitar o Camping El Edén.", wa_origen:"Procedência: {v}.", wa_mod:"Modalidade: {v}.", wa_fecha:"Data prevista: {v}.", wa_pers:"Número de pessoas: {v}.", wa_com:"Comentário: {v}", wa_tel:"Meu telefone: {v}.", wa_fin:"Podem confirmar disponibilidade e valores?",
       nota_cta:"Reservar minha visita", pago_con:"Pagamentos disponíveis via {n}.", pagar:"Pagar minha reserva",
       pp_aviso:"Esta política de privacidade é publicada em espanhol, que é a versão válida segundo a lei chilena. Se tiver dúvidas, fale com a gente pelo WhatsApp em português."
     }
@@ -2159,9 +2196,83 @@ html.bloqueo,html.bloqueo body{overflow:hidden}
       sessionStorage.removeItem("eden-borrador");
       var o = JSON.parse(borr);
       $("#c-nombre").value = o.n || ""; $("#c-fono").value = o.f || ""; $("#c-modalidad").selectedIndex = o.m || 0;
-      $("#c-fecha").value = o.d || ""; $("#c-personas").value = o.p || ""; $("#c-mensaje").value = o.t || "";
+      $("#c-fecha").value = o.d || ""; fechaSync(); $("#c-personas").value = o.p || ""; $("#c-mensaje").value = o.t || "";
     }
   }catch(err){}
+  // ===== Calendario de fechas (bloquea días no disponibles) =====
+  // Para bloquear más días, agrega un rango ["AAAA-MM-DD","AAAA-MM-DD"] a esta lista.
+  function fechasBloqueadas(){
+    return [
+      ["2026-12-31", "2026-12-31"],   // 31 de diciembre
+      ["2027-02-01", "2027-02-28"]    // todo febrero 2027
+    ];
+  }
+  function isoFecha(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth()+1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fechaNoDisponible(iso){
+    if(iso < isoFecha(new Date())) return true;
+    return fechasBloqueadas().some(function(r){ return iso >= r[0] && iso <= r[1]; });
+  }
+  function localeFecha(){ return ({es:"es-CL", en:"en-US", pt:"pt-BR"})[idioma] || "es-CL"; }
+  var calVista = null; // primer día del mes que se está viendo
+  function fechaSync(){
+    var h = $("#c-fecha"), ph = $("#c-fecha-ph"), tx = $("#c-fecha-t");
+    if(!h || !ph || !tx) return;
+    if(h.value && fechaNoDisponible(h.value)) h.value = "";
+    if(h.value){
+      var p = h.value.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]);
+      tx.textContent = d.toLocaleDateString(localeFecha(), {weekday:"short", day:"numeric", month:"long", year:"numeric"});
+      tx.hidden = false; ph.hidden = true;
+    } else { tx.hidden = true; ph.hidden = false; }
+  }
+  (function(){
+    var btn = $("#c-fecha-v"), cal = $("#cal"), dias = $("#calDias"), sem = $("#calSem"), mes = $("#calMes"),
+        prev = $("#calPrev"), next = $("#calNext"), h = $("#c-fecha");
+    if(!btn || !cal) return;
+    var hoy = new Date(); hoy.setHours(0,0,0,0);
+    var limite = new Date(hoy.getFullYear(), hoy.getMonth() + 18, 1);
+    function etiquetas(){
+      cal.setAttribute("aria-label", T("cal_t")); prev.setAttribute("aria-label", T("cal_p")); next.setAttribute("aria-label", T("cal_n"));
+      sem.innerHTML = "";
+      for(var i=0;i<7;i++){ var s = document.createElement("span"); s.textContent = new Date(2024,0,1+i).toLocaleDateString(localeFecha(), {weekday:"narrow"}); sem.appendChild(s); }
+    }
+    function pintar(){
+      var v = calVista, y = v.getFullYear(), m = v.getMonth();
+      var tm = v.toLocaleDateString(localeFecha(), {month:"long", year:"numeric"}); mes.textContent = tm.charAt(0).toUpperCase() + tm.slice(1);
+      prev.disabled = y === hoy.getFullYear() && m === hoy.getMonth();
+      next.disabled = new Date(y, m+1, 1) >= limite;
+      dias.innerHTML = "";
+      var lead = (new Date(y, m, 1).getDay() + 6) % 7, total = new Date(y, m+1, 0).getDate();
+      for(var i=0;i<lead;i++){ var e = document.createElement("span"); e.className = "cal__d vacio"; dias.appendChild(e); }
+      for(var d=1; d<=total; d++){
+        var f = new Date(y, m, d), iso = isoFecha(f), b = document.createElement("button");
+        b.type = "button"; b.className = "cal__d"; b.textContent = d; b.setAttribute("data-f", iso);
+        b.setAttribute("aria-label", f.toLocaleDateString(localeFecha(), {weekday:"long", day:"numeric", month:"long", year:"numeric"}));
+        if(fechaNoDisponible(iso)) b.disabled = true;
+        if(iso === isoFecha(hoy)) b.classList.add("hoy");
+        if(iso === h.value){ b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
+        dias.appendChild(b);
+      }
+    }
+    function abrir(){
+      var p = h.value ? h.value.split("-") : null;
+      calVista = p ? new Date(+p[0], +p[1]-1, 1) : new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      etiquetas(); pintar(); cal.hidden = false; btn.setAttribute("aria-expanded", "true");
+      var f = $(".cal__d.sel", cal) || $(".cal__d:not(:disabled):not(.vacio)", cal); if(f) f.focus();
+    }
+    function cerrar(){ cal.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function(){ cal.hidden ? abrir() : cerrar(); });
+    prev.addEventListener("click", function(){ calVista = new Date(calVista.getFullYear(), calVista.getMonth()-1, 1); pintar(); });
+    next.addEventListener("click", function(){ calVista = new Date(calVista.getFullYear(), calVista.getMonth()+1, 1); pintar(); });
+    dias.addEventListener("click", function(e){
+      var b = e.target.closest(".cal__d[data-f]");
+      if(!b || b.disabled) return;
+      h.value = b.getAttribute("data-f"); fechaSync(); cerrar(); btn.focus();
+    });
+    document.addEventListener("click", function(e){ if(!cal.hidden && !e.target.closest("#fechaWrap")) cerrar(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !cal.hidden){ cerrar(); btn.focus(); } });
+    fechaSync();
+  })();
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var nombre = $("#c-nombre"), fono = $("#c-fono"), mod = $("#c-modalidad"), fecha = $("#c-fecha"), pers = $("#c-personas"), msg = $("#c-mensaje");
