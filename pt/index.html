@@ -22,6 +22,13 @@ var IDIOMA_PAGINA = "pt";
     try{ g = localStorage.getItem("eden-idioma"); }catch(e){}
     var ok = { es:1, en:1, pt:1 };
     var destino = ok[p] ? p : (IDIOMA_PAGINA === "es" && (g === "en" || g === "pt") ? g : null);
+    /* Primera visita a la portada, sin idioma elegido antes: se usa el idioma del dispositivo
+       (portugués → /pt/, español → se queda, cualquier otro → inglés). No se aplica a buscadores. */
+    if(!destino && !g && !p && IDIOMA_PAGINA === "es" && !/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)){
+      var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "es"];
+      var l0 = String(ls[0] || "es").toLowerCase().slice(0, 2);
+      destino = l0 === "es" ? null : (l0 === "pt" ? "pt" : "en");
+    }
     if(destino && destino !== IDIOMA_PAGINA){
       q.delete("lang");
       var s = q.toString();
